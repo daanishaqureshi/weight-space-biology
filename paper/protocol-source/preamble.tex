@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[varqu]{zi4}
+\usepackage[margin=1.15in,top=1in,bottom=1in]{geometry}
+\usepackage[numbers,square,comma]{natbib}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+
+\definecolor{accent}{HTML}{598BE7}
+\definecolor{soft}{HTML}{F2F3F3}
+\definecolor{muted}{HTML}{5C6266}
+\definecolor{placeholder}{HTML}{1F4FBF}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+% the one macro for anything not yet measured. The gate allows none in this version.
+\newcommand{\Placeholder}[1]{\textcolor{placeholder}{[Placeholder: #1]}}
+\newenvironment{promptbox}{\par\small\ttfamily\raggedright\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}\sloppy}{\par\medskip}
+\newenvironment{tldr}{\par\vspace{4pt}{\large\bfseries TL;DR}\par\vspace{2pt}}{\par}
+\newcommand{\experiment}[2]{\par\vspace{5pt}{\small\colorbox{accent}{\textcolor{white}{\bfseries Experiment #1}}}\enspace{\bfseries #2}\par\nopagebreak\vspace{2pt}}
+\newcommand{\setupbox}[1]{\par\vspace{2pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\footnotesize\textbf{Setup}\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=1pt,parsep=1pt]#1\end{itemize}}}\par\vspace{2pt}}
+\newcommand{\howdoes}[1]{\par\textbf{How does it do it:} #1\par}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{10pt plus 2pt}{3pt}{\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{6pt}{1pt}{\normalsize\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{6pt}{-1em}{\normalsize\bfseries}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\input{numbers}
+\raggedbottom
+\setlength{\bibsep}{2pt plus 1pt}
+\renewcommand{\bibfont}{\footnotesize}

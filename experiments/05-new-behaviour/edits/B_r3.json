@@ -1,0 +1,60 @@
+{
+ "note": "Frozen zero-shot edit B_r3 against the trained base model.",
+ "tensors": {
+  "embed_out.weight": {
+   "shape": [
+    24408,
+    128
+   ],
+   "changed": 128,
+   "base_sha256": "c93df03bea5be02a94403189ed21b62d15b44fadd1c395ab50991fb74dea8113",
+   "edited_sha256": "bab2b9971cd15b97e12675c719408aedb13616452977ba5cdfaf237d0a064af3",
+   "l2": 5.709779437691832,
+   "form": "sparse"
+  },
+  "gpt_neox.embed_in.weight": {
+   "shape": [
+    24408,
+    128
+   ],
+   "changed": 1792,
+   "base_sha256": "3c970863321e40872538fe940e3185bc12ecf4bd7797ae34f1b3bc2b3334c3e4",
+   "edited_sha256": "5e9d3990127c8040f2efd56f360f66c0c91beee3fe279416b20116f1fca2ba3e",
+   "l2": 18.275666887892722,
+   "form": "sparse"
+  },
+  "gpt_neox.layers.5.attention.dense.weight": {
+   "shape": [
+    128,
+    128
+   ],
+   "changed": 4096,
+   "base_sha256": "f2e25658a2f717d339178035553ad0c7d4e262beffd0329ae174ea0b3f37234f",
+   "edited_sha256": "7ca9e8124b5e735bf531b4a92c2b3aa1a93b675352f45ad42603f6e98dc0a26e",
+   "l2": 1.641438742132008,
+   "form": "sparse"
+  },
+  "gpt_neox.layers.5.attention.query_key_value.bias": {
+   "shape": [
+    384
+   ],
+   "changed": 96,
+   "base_sha256": "b9a14f85a9c42840ee3daaf2c27ade891dfa226ea0cb92ee5c735403ab96a1e8",
+   "edited_sha256": "81e43b1b4fede8cc3c023ecb70f7b48935a69cfb6592e8bde8f9f7780bcf92e1",
+   "l2": 5.655360706839098,
+   "form": "sparse"
+  },
+  "gpt_neox.layers.5.attention.query_key_value.weight": {
+   "shape": [
+    384,
+    128
+   ],
+   "changed": 12288,
+   "base_sha256": "3112c33246bb8c2dca19bd292a483ffd4858654bbeff553bb4db6026ae9a46f5",
+   "edited_sha256": "bcc87e73a1fbc1c12f5845503ec309acce78a45da5eef1f530ce79d248037afe",
+   "l2": 2.297980848907991,
+   "form": "sparse"
+  }
+ },
+ "npz_sha256": "0daf1768f255d0e60085e46c95e3b9d3a08cc91fe5edd2b6981c8298965c9bae"
+}

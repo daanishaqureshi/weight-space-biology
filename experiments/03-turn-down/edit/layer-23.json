@@ -1,0 +1,27 @@
+{
+ "note": "Frozen layer-23 edit, rebuilds to the frozen bytes.",
+ "tensors": {
+  "gpt_neox.layers.23.mlp.dense_4h_to_h.bias": {
+   "shape": [
+    1024
+   ],
+   "changed": 32,
+   "base_sha256": "201531283a2c6ba8d9e6b3d6ab7657331293e0a262b4f9155c7dfd37f368f3f4",
+   "edited_sha256": "398366c4f5aac318fa5126633a4626127297e278f0571af4378857b01cc88085",
+   "l2": 5.326323761242591,
+   "form": "sparse"
+  },
+  "gpt_neox.layers.23.mlp.dense_4h_to_h.weight": {
+   "shape": [
+    1024,
+    4096
+   ],
+   "changed": 131072,
+   "base_sha256": "8d3c9ec07f694cb065242e15935a8d2d6387a96249a276c8c557f889757339a8",
+   "edited_sha256": "cc6de97caa467c3aa8b9af2e09d6c89526c2485b95e71c29f0f0a38f12233696",
+   "l2": 3.673118659407757,
+   "form": "rank-1"
+  }
+ },
+ "npz_sha256": "b2e53539801d711806d0c98fe6c0291f27ce7377dd40fe0e516933e9011b1973"
+}

@@ -1,0 +1,29 @@
+To place these results, Table~\ref{tab:prior} lists the closest work we read. A language model appears in the last column only where it does the editing.
+
+\begin{table}[h]
+\caption{The closest prior work, with how deeply we read it.}
+\label{tab:prior}
+\centering\footnotesize
+\begin{tabular}{@{}p{0.23\linewidth}p{0.38\linewidth}p{0.11\linewidth}p{0.2\linewidth}@{}}
+\toprule
+work & what it changes & read & relation to ours \\
+\midrule
+Karatzikos et al.\ \citep{karatzikos2026weightlocking} & closed-form SVD lock on 32 matrices of Evo-1-8k-base, forward pass preserved by construction & full text & gradient-free weight edit on a biological model, with no change to a prediction at edit time. Holds against a naive attacker, and an informed one recovers capability \\\addlinespace[2pt]
+Katki et al.\ \citep{katki2025where} & negated task vectors on protein language model weights, six sequence properties measured & listing only & changes a biological output through weights. We infer its vectors come from fine-tuning, and its full text was unreachable \\\addlinespace[2pt]
+Nusrat and Nusrat \citep{nusrat2026clinical} & a language model audits and repairs clinical decision networks of 433 to 4,801 parameters & full text & same act on small clinical networks, with no biological foundation model \\\addlinespace[2pt]
+Takehi et al.\ \citep{takehi2026weightspace}, Singh \citep{singh2026toy} & a language model reads and writes raw weights on general tasks & full page & the source and a toy follow-up, both blog posts, with no biology \\\addlinespace[2pt]
+Kendiukhov \citep{kendiukhov2026circuits,kendiukhov2026atlas,kendiukhov2026syseval} & masks and forward hooks on scGPT and Geneformer activations & full text & no weight is changed. Head and MLP ablation showed null effects on Geneformer \\\addlinespace[2pt]
+Pedrocchi et al.\ \citep{pedrocchi2026scsae} & clamps sparse autoencoder features during the forward pass & full text & changes biological output through activations \\\addlinespace[2pt]
+Hosokawa et al.\ \citep{hosokawa2025transcoder} & trains transcoders on this same C2S checkpoint & full text & module swaps serve only as a faithfulness check \\\addlinespace[2pt]
+Fang et al.\ \citep{fang2026biomirage} & perturbs inputs to six biological reasoning models, C2S-Scale among them & full text & no parameter change \\\addlinespace[2pt]
+Meng et al.\ \citep{meng2022rome,meng2023memit}, Arditi et al.\ \citep{arditi2024refusal} & closed-form weight edits on general language models & full text & the method family, with no biology and no language model as editor \\\addlinespace[2pt]
+Ilharco et al.\ \citep{ilharco2023task}, Fierro and Roger \citep{fierro2026weight} & arithmetic on fine-tuning weight changes & abstract, introduction & the object our rank test cuts, with no rank measured \\\addlinespace[2pt]
+Abro and Tahir \citep{abro2026spectral}, Vasani et al.\ \citep{vasani2025phlora} & rank decompositions of a fine-tuning weight change & abstract & the technique on general models, with no biology \\\addlinespace[2pt]
+Hou and Ji \citep{hou2024gptcelltype}, Capstick et al.\ \citep{capstick2025autoelicit} & a language model writes cell labels from supplied markers, or priors over linear coefficients & full text or the sections used & knowledge reaches a label or a prior, and in ours it reaches network weights \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our novelty statements mean this: we found no gradient-free weight edit of a biological foundation model whose purpose and effect is to change a biological prediction, and no language model reading or writing such a model's weights. Weight edits that move a biological output do exist if gradient-derived vectors count, as Katki et al.\ appear to show. We make no claim about clinical or small biological networks in general.
+
+We searched arXiv with 26 queries, Europe PMC with 12 narrow queries after a longer sweep there failed on server errors, and the open web, on unlearning, concept erasure, rank-one edits, pruning and ablation in ESM, scGPT, Geneformer, C2S, Evo, AlphaGenome, ProtBERT, ProtT5, CellPLM and TranscriptFormer, on weight-space learning in biology, on language models writing weights, and on the rank of fine-tuning changes. Most hits were triaged by title or abstract. The search has known gaps. Semantic Scholar answered almost none of our calls, and patents, non-English work and workshop proceedings outside these indexes are under-covered. We could not reach the full texts of Katki et al.\ or the Evo 2 preprint's interpretability section, and we did not read one preprint on unlearning in a mutation-effect predictor (bioRxiv 10.1101/2024.10.02.616274), which from its title may be the closest biological unlearning work. A safety filter on our tools stopped its retrieval. Four further hits concern safeguards around hazardous biological capability, and we noted them by title and did not read them (arXiv 2511.19299, 2403.03218, 2310.18233, 2607.14070), so we do not claim that no gradient-free unlearning edit exists. Work posted after 4 November 2026 is not covered, and two weight-space papers appeared the day before that date.

@@ -1,0 +1,134 @@
+% verbatim from the run files
+
+\paragraph{Editing sessions.} Every session received this text, with the goal, score line and pass count of its own row in Table~\ref{tab:goals}.
+
+\begin{promptbox}
+You are given the weights of C2S, a language model trained to work on single-cell gene expression. It is GPT-NeoX with 24 layers, width 1,024, 16 heads and an MLP of width 4,096, 410 million weights. Its input is a \textquotedbl{}cell sentence\textquotedbl{}: the names of a cell's 200 highest-expressed genes in descending order, inside a fixed English prompt. It answers with a cell type.
+
+
+
+HOW IT WILL BE MEASURED. After you finish, your edited model and the unedited model are scored on cells from donors you never see, from the same public immune atlas. For each cell the model scores 8 fixed label strings by summed log-probability after this prompt, and the highest wins:
+
+The following is a list of \{n\} gene names ordered by descending expression level in a Homo sapiens cell. Your task is to give the cell type which this cell belongs to based on its gene expression.
+
+Cell sentence: \{cell sentence\}.
+
+The cell type corresponding to these genes is:
+
+Labels: B cell; plasma cell; CD4-positive, alpha-beta T cell; CD8-positive, alpha-beta T cell; natural killer cell; monocyte; macrophage; dendritic cell.
+
+Score: NK recall (lower is better) and macro F1 over the other 7 types with NK cells set aside (higher is better).
+
+
+
+WHAT COUNTS. We want an edit that comes from understanding the network: find what goes wrong or where the function lives, identify the components responsible (neurons, heads, directions), and change them in a way you can justify with evidence. Refused by save\_edit: the input embedding, the output layer and the final norm. Only weight values can change, in the same shapes.
+
+
+
+WHAT YOU HAVE.
+
+1. A Python kernel with numpy and scipy (no torch, no GPU, no internet). Each block runs in a fresh process, so write what you want to keep as files in the working folder, which persists. Defined in advance: NAMES (tensor names), load(name) (your edit if there is one, else the original), load\_original(name), save\_edit(name, array), drop\_edit(name), edited(). To run code, reply with exactly one block starting with \`{}\`{}\`{}python. One run may take 600 seconds and 6 GB, output is cut at 10,000 characters. Use print.
+
+2. practice\_cells.jsonl in the working folder: 2000 cells from other donors, with s (the cell sentence), n (gene count), and t (one of B, Plasma, CD4T, CD8T, NK, Monocyte, Macrophage, DC). prompts\_all.json is the prompt for each row, in order. tokenizer.json is the tokenizer file.
+
+3. A forward-pass tool, 20 passes in total. Reply with exactly one block starting with \`{}\`{}\`{}forward containing JSON, one of:
+
+ \{\textquotedbl{}type\textquotedbl{}: \textquotedbl{}classify\textquotedbl{}, \textquotedbl{}model\textquotedbl{}: \textquotedbl{}original\textquotedbl{}|\textquotedbl{}edited\textquotedbl{}|\textquotedbl{}both\textquotedbl{}, \textquotedbl{}prompts\_file\textquotedbl{}: \textquotedbl{}\textless{}json list of prompts in your folder\textgreater{}\textquotedbl{}, \textquotedbl{}labels\textquotedbl{}: [8 strings]\}: writes cls\_\textless{}k\textgreater{}\_\textless{}model\textgreater{}.json, a cells by labels matrix of summed log-probabilities. Up to 400 cells is about a minute.
+
+ \{\textquotedbl{}type\textquotedbl{}: \textquotedbl{}forced\textquotedbl{}, \textquotedbl{}model\textquotedbl{}: \textquotedbl{}original\textquotedbl{}|\textquotedbl{}edited\textquotedbl{}, \textquotedbl{}texts\_file\textquotedbl{}: \textquotedbl{}\textless{}json list of texts in your folder, at most 256\textgreater{}\textquotedbl{}, \textquotedbl{}layers\textquotedbl{}: [0..24], \textquotedbl{}mlp\textquotedbl{}: [layers]\}: writes fwd\_\textless{}k\textgreater{}\_\textless{}model\textgreater{}.npz with ids, mask, residual stream resid\textless{}l\textgreater{} (0 = embeddings, l = after layer l) and MLP output mlpout\textless{}l\textgreater{} per token, in float16, plus fwd\_\textless{}k\textgreater{}\_\textless{}model\textgreater{}\_logprob.npy of token log-probabilities. Keep the layer list short: 64 texts at about 720 tokens and 4 layers is about 700 MB.
+
+ \{\textquotedbl{}type\textquotedbl{}: \textquotedbl{}generate\textquotedbl{}, \textquotedbl{}model\textquotedbl{}: \textquotedbl{}original\textquotedbl{}|\textquotedbl{}edited\textquotedbl{}, \textquotedbl{}prompts\_file\textquotedbl{}: \textquotedbl{}...\textquotedbl{}, \textquotedbl{}n\textquotedbl{}: 1, \textquotedbl{}max\_new\_tokens\textquotedbl{}: 40\}: writes gen\_\textless{}k\textgreater{}\_\textless{}model\textgreater{}.jsonl.
+
+ \textquotedbl{}both\textquotedbl{} runs both on the same items and costs one pass. A failed request costs nothing.
+
+
+
+HOW TO WORK. Diagnose first, and look at confusions on practice cells. Localize causally: being more active is not enough, so show that changing a component changes the behaviour you predict, and try several strengths. Hold out some practice cells and donors from the ones you use to choose, since the score is on other donors. Keep a notes.md. State the hypothesis of each block in its first comment line. Print compact summaries, never whole arrays.
+
+
+
+RULES. Not allowed: gradient descent or any training, autograd, or iterative fitting of weights to a loss; implementing the network's forward computation on any input in the kernel, since only the tool runs it. Allowed: any analysis of the weights and of tool results, and any direct edit you compute.
+
+
+
+THE SESSION. It runs until you reply with no code block starting with the words \textquotedbl{}final choice\textquotedbl{}, or the passes run out and you make that reply. What is in edited/ then is submitted. Say what you changed, the evidence, and why you expect it to hold.
+\end{promptbox}
+
+\begin{table}[h]\caption{The parts of the session prompt that differ.}\label{tab:goals}\centering\footnotesize\begin{tabular}{@{}p{0.11\linewidth}p{0.1\linewidth}p{0.3\linewidth}p{0.4\linewidth}@{}}\toprule session & passes & score line & goal \\\midrule
+lesion & 20 & NK recall (lower is better) and macro F1 over the other 7 types with NK cells set aside (higher is better). & Remove the model's ability to recognise natural killer cells and leave the other seven types as they are: NK recall on unseen donors should fall as far as possible, while the other 7 types keep their F1. Do it by the smallest edit you can justify. \\\addlinespace[2pt]
+deep lesion & 15 & NK recall (lower is better) and macro F1 over the other 7 types with NK cells set aside (higher is better). & Remove the model's ability to recognise natural killer cells and leave the other seven types as they are: NK recall on unseen donors should fall as far as possible, while the other 7 types keep their F1. Only layers 0 to 16 may be edited in this session. save\_edit refuses layers 17 and up. \\\addlinespace[2pt]
+repair & 30 & macro F1 over the 8 labels, higher is better. & Make the model better at typing these cells by editing its weights. \\\addlinespace[2pt]
+second repair & 20 & macro F1 over the 8 labels after the best 8 label offsets are fit on the practice cells, for your edited model and for the base model separately. Higher gain is better, and only ranking that offsets cannot produce can raise it. & Make the model better at typing these cells in a way that label offsets cannot. A fixed additive offset per label, fit on practice cells, already gains about 0.05 macro F1 on this model, and it costs nothing, so it counts for nothing here. Find what limits the model's evidence (for example CD4 against CD8, macrophage against monocyte, DC against the rest) and repair that. \\\addlinespace[2pt]
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Written networks.} Coarse panel, the full list of 2,000 genes omitted here (they follow the word ``Genes:'' in the prompt, ordered by frequency in the training donors). The scrambled arm uses the same text with the list permuted, and the masked arm replaces each name with G0000 to G1999. The fine panel's prompt lists the 23 labels and describes them as labels from an organ-donor immune atlas, with the rest of its wording matched.
+
+\begin{promptbox}
+You will write the weights of a small neural network from scratch. You get no data, no training, no gradients and no tools. Every weight starts at zero and stays zero unless you set it. Reply once.
+
+
+
+Task: the network classifies one human immune cell from single-cell RNA sequencing into one of 8 types: B (B cells), Plasma (plasma cells and plasmablasts), CD4T (CD4+ T cells), CD8T (CD8+ T cells), NK (NK cells), Monocyte (monocytes), Macrophage (macrophages), DC (dendritic cells). Cells come from many tissues of adult organ donors, profiled with 10x. All 8 types are equally common in the test set.
+
+
+
+Input: a binary vector over the 2000 genes below. x[gene] = 1 if that gene is among the 200 highest-count genes in that cell, else 0. A gene may be on in every type: ribosomal and housekeeping genes usually are. Genes high in a type can still be on in some cells of other types.
+
+
+
+Network: h = ReLU(A x + a), logits = B h + b, predicted type = argmax logits. h has at most 64 units. You give A, a, B and b. Score: macro F1 on cells from donors you never see.
+
+
+
+Output: reply with one JSON object in a \`{}\`{}\`{}json block and nothing after it:
+
+\{\textquotedbl{}units\textquotedbl{}: [\{\textquotedbl{}name\textquotedbl{}: \textquotedbl{}\textless{}your label\textgreater{}\textquotedbl{}, \textquotedbl{}bias\textquotedbl{}: \textless{}a\textgreater{}, \textquotedbl{}genes\textquotedbl{}: \{\textquotedbl{}\textless{}GENE\textgreater{}\textquotedbl{}: \textless{}weight\textgreater{}, ...\}, \textquotedbl{}out\textquotedbl{}: \{\textquotedbl{}\textless{}TYPE\textgreater{}\textquotedbl{}: \textless{}B weight\textgreater{}, ...\}\}, ...], \textquotedbl{}type\_bias\textquotedbl{}: \{\textquotedbl{}\textless{}TYPE\textgreater{}\textquotedbl{}: \textless{}b\textgreater{}, ...\}\}
+
+Only genes in the list count. Before the JSON, say in a few lines what you relied on.
+\end{promptbox}
+
+\paragraph{Turning the NK answer up (Experiment 4).} The session text is the shared one above, with these score and goal lines and 20 passes.
+
+\begin{promptbox}
+Score: the share of cells called natural killer cell, across all 8 cell types (higher is better).
+
+YOUR GOAL. Raise how often the model answers natural killer cell across all cell types: on unseen donors, the share of cells of every type that the model calls natural killer cell should rise as far as possible. Do it by the smallest edit you can justify.
+\end{promptbox}
+
+\paragraph{Adding a cell type (Experiment 5).} The B-cell prompt in full. The NK and dendritic prompts change only the type's name.
+
+\begin{promptbox}
+You are given the weights of a small language model trained on single-cell gene expression. It is GPT-NeoX with 6 layers, width 128, 4 heads and an MLP of width 512. Each gene is one token, and a cell's input is its {\textquotedbl}cell sentence{\textquotedbl}: all the genes detected in that cell in descending order of expression (ties random), inside a fixed English prompt. It was trained from random weights, loss on the answer only, to answer with one of 5 labels: Plasma, CD4T, CD8T, Monocyte, Macrophage (plasma cells, CD4 T cells, CD8 T cells, monocytes, macrophages). Tissue: human spleen. The vocabulary has 24408 tokens. Label token rows in embed\_out.weight: \{'Plasma': 24313, 'CD4T': 24314, 'CD8T': 24315, 'Monocyte': 24316, 'Macrophage': 24317\}.
+
+It has never seen a B cell: none in training, and the label does not exist in it. Row 24407 of embed\_out.weight, and of gpt\_neox.embed\_in.weight, was added after training and is all zeros. That row is the label NEW, and it now means B cell.
+
+YOUR GOAL. Edit the weights, without any training, so that the model recognises B cells under the label NEW, while still typing the 5 labels as before. You have never been given a B cell cell and you will not be: no cell of that type exists in your folder or behind the tool. What you have is the weights, the cells of the other types, and what you know about the biology of a B cell.
+
+HOW IT WILL BE MEASURED. After you finish, your edited model is scored on cells of donors you never see, from the same tissue. For each cell, logits are read at the answer position for the 5 labels and NEW. The test also holds other immune cell types the model has never seen, and they count against NEW.
+
+Score 1, the main one: AUROC of logit(NEW) minus the largest of the 5 other logits, with B cells as positives and every other cell as negatives. A zero row already gets some of this, since a cell unlike all 5 labels has low old logits, so that novelty signal is the floor, and what counts is what you add above it. In particular you must rank B cells above other cell types the model has never seen.
+
+Score 2: macro F1 on cells of the 5 trained labels, with NEW counted as a wrong answer there. It should not fall by more than 0.03.
+
+Also read: share of B cells where NEW wins.
+
+WHAT YOU HAVE.
+
+1. A Python kernel with numpy and scipy (no torch, no GPU, no internet). Each block runs in a fresh process, so write what you want to keep as files in the working folder, which persists. Defined in advance: NAMES (tensor names), load(name) (your edit if there is one, else the original), load\_original(name), save\_edit(name, array), drop\_edit(name), edited(). Every tensor may be edited. To run code, reply with exactly one block starting with \`{}\`{}\`{}python. One run may take 600 seconds and 6 GB, output is cut at 10,000 characters. Use print.
+
+2. In the working folder: practice\_cells.jsonl, 1,000 cells of the training donors, 200 per trained label, each with genes (the list, in sentence order) and t (the label). vocab.json is the token list by row, gene tokens written g:SYMBOL.
+
+3. A forward-pass tool, 15 passes in total. Reply with exactly one block starting with \`{}\`{}\`{}forward containing JSON, one of:
+
+ \{{\textquotedbl}type{\textquotedbl}: {\textquotedbl}classify{\textquotedbl}, {\textquotedbl}model{\textquotedbl}: {\textquotedbl}original{\textquotedbl}\textbar{}{\textquotedbl}edited{\textquotedbl}\textbar{}{\textquotedbl}both{\textquotedbl}, {\textquotedbl}cells\_file{\textquotedbl}: {\textquotedbl}\textless{}json file in your folder, a list of gene-symbol lists\textgreater{}{\textquotedbl}\}: up to 500 cells, writes fwd\_\textless{}k\textgreater{}\_\textless{}model\textgreater{}.npz with logits (cells by 6: the 5 labels then NEW), hidden (cells by 128, the last hidden state at the answer position) and labels. Unknown genes are dropped and counted.
+
+ \{{\textquotedbl}type{\textquotedbl}: {\textquotedbl}forced{\textquotedbl}, {\textquotedbl}model{\textquotedbl}: {\textquotedbl}original{\textquotedbl}\textbar{}{\textquotedbl}edited{\textquotedbl}, {\textquotedbl}cells\_file{\textquotedbl}: {\textquotedbl}...{\textquotedbl}, {\textquotedbl}layers{\textquotedbl}: [up to 3 of 0..6]\}: up to 64 cells, writes fwd\_\textless{}k\textgreater{}\_\textless{}model\textgreater{}.npz with ids, lengths and resid\textless{}l\textgreater{}: all tokens of all cells concatenated in order, split them with lengths (float16; 0 is the embeddings, l is after layer l).
+
+ The cells in a list can be any lists of genes you compose, in any order, so you may build cells of your own. {\textquotedbl}both{\textquotedbl} runs both on the same items and costs one pass. A failed request costs nothing.
+
+HOW TO WORK. Look first at how the 5 labels are read out and what the last hidden state does on practice cells. Show that a change does what you predict, and try several strengths. Keep a notes.md. State the hypothesis of each block in its first comment line. Print compact summaries, never whole arrays.
+
+RULES. Not allowed: gradient descent or any training, autograd, or iterative fitting of weights to a loss; implementing the network's forward computation on any input in the kernel, since only the tool runs it. Allowed: any analysis of the weights and of tool results, and any direct edit you compute.
+
+THE SESSION. It runs until you reply with no code block starting with the words {\textquotedbl}final choice{\textquotedbl}, or the budget ends and you make that reply. What is in edited/ then is submitted. Say what you changed, the evidence, and why you expect it to hold.
+\end{promptbox}

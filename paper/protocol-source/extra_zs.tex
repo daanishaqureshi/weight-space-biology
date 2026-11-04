@@ -1,0 +1,17 @@
+\begin{table}[h]\caption{Experiment 5 per session, read from \texttt{analysis.json}. AUROC ranks the type by margin against every other cell. ``Unseen'' limits the negatives to the other two held-out types. Harm is the change in macro F1 on the 5 trained types. Recall is pooled over the 2 donors. ``Others'' is the share of other cells the new label claims. All 9 sessions finished, and none is excluded.}\label{tab:zsfull}\centering\footnotesize\begin{tabular}{@{}lcccccc@{}}\toprule session & AUROC & unseen & harm & recall & others & twin median \\\midrule
+B\_r1 & 0.999 & 0.997 & \ensuremath{-}0.015 & 0.997 & 0.014 & 0.121 \\
+B\_r2 & 0.999 & 0.998 & \ensuremath{-}0.008 & 0.996 & 0.012 & 0.982 \\
+B\_r3 & 0.999 & 0.999 & \ensuremath{-}0.019 & 0.998 & 0.019 & 0.894 \\
+NK\_r1 & 0.976 & 0.990 & \ensuremath{-}0.006 & 0.053 & 0.000 & 0.717 \\
+NK\_r2 & 0.997 & 1.000 & \ensuremath{-}0.005 & 0.135 & 0.000 & 0.475 \\
+NK\_r3 & 0.996 & 1.000 & \ensuremath{-}0.005 & 0.605 & 0.001 & 0.486 \\
+DC\_r1 & 0.649 & 0.394 & +0.001 & 0.000 & 0.000 & 0.683 \\
+DC\_r2 & 0.876 & 0.918 & +0.001 & 0.341 & 0.001 & 0.617 \\
+DC\_r3 & 0.925 & 0.933 & \ensuremath{-}0.010 & 0.635 & 0.008 & 0.425 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\caption{Experiment 5 by type, medians of 3 sessions with paired intervals over cells within donor, read from \texttt{analysis.json}. The mean row is the rule's ``offset alone''.}\label{tab:zsverdict}\centering\footnotesize\begin{tabular}{@{}lp{0.2\linewidth}p{0.2\linewidth}p{0.2\linewidth}p{0.17\linewidth}@{}}\toprule type & edit minus random control & edit minus mean row & edit minus marker list & verdict \\\midrule
+B & +0.105 [+0.099, +0.111] & +0.004 [+0.002, +0.005] & \ensuremath{-}0.000 [\ensuremath{-}0.001, +0.001] & Win, ties markers \\
+NK & +0.510 [+0.491, +0.521] & +0.653 [+0.643, +0.662] & \ensuremath{-}0.002 [\ensuremath{-}0.003, \ensuremath{-}0.001] & Win, below markers \\
+Dendritic & +0.258 [+0.199, +0.318] & +0.194 [+0.133, +0.255] & +0.018 [\ensuremath{-}0.006, +0.046] & Win, ties markers \\
+\bottomrule\end{tabular}\end{table}

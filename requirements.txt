@@ -1,0 +1,8 @@
+# Versions the try-it, recompute, figures and explorer build were run with. The scored runs used a Linux GPU server, see the README.
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+torch==2.15.0
+transformers==5.22.1
+safetensors==0.8.0
+accelerate

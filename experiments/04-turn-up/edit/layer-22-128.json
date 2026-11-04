@@ -1,0 +1,16 @@
+{
+ "note": "Frozen turn-up edit: 128 values of one bias vector.",
+ "tensors": {
+  "gpt_neox.layers.22.mlp.dense_4h_to_h.bias": {
+   "shape": [
+    1024
+   ],
+   "changed": 128,
+   "base_sha256": "280ed821effc656e654eeb3c6abf3f20a0a8deb310b878702677f6e5f1d41aa3",
+   "edited_sha256": "efe06c13b3742ecff37f49b1243554d32fd9d23206a474d850c399eb78036626",
+   "l2": 57.049532843553095,
+   "form": "sparse"
+  }
+ },
+ "npz_sha256": "8efc73deaa06424f097691959b129b06780b6b478f8e513b3101c23f1647adc5"
+}

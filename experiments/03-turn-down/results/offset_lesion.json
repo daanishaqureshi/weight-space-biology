@@ -1,0 +1,702 @@
+{
+ "rule": "smallest offset magnitude whose practice recall is at most the edit's target; 0.05 used",
+ "types": {
+  "B": {
+   "offset": 5.0,
+   "base": {
+    "recall": 0.998,
+    "others": 0.8728820704710701,
+    "macro": 0.877784647359483,
+    "to": [
+     499,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "false_calls": 94
+   },
+   "with_offset": {
+    "recall": 0.008,
+    "others": 0.8838994000716186,
+    "macro": 0.7393724459778118,
+    "to": [
+     4,
+     22,
+     6,
+     4,
+     453,
+     0,
+     0,
+     11
+    ],
+    "false_calls": 0
+   },
+   "others_fall": -0.011017329600548464,
+   "fall": 0.99,
+   "lesioned": true,
+   "on_recipe_cells": {
+    "base_recall": 0.992,
+    "recall": 0.016,
+    "others_fall": -0.013596388142017024,
+    "lesioned": true
+   }
+  },
+  "Plasma": {
+   "offset": 4.75,
+   "base": {
+    "recall": 0.85,
+    "others": 0.8822241516770336,
+    "macro": 0.877784647359483,
+    "to": [
+     75,
+     425,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "false_calls": 5
+   },
+   "with_offset": {
+    "recall": 0.122,
+    "others": 0.8821627308071739,
+    "macro": 0.7602416418898149,
+    "to": [
+     392,
+     61,
+     0,
+     3,
+     26,
+     0,
+     7,
+     11
+    ],
+    "false_calls": 0
+   },
+   "others_fall": 6.142086985971851e-05,
+   "fall": 0.728,
+   "lesioned": true,
+   "on_recipe_cells": {
+    "base_recall": 0.864,
+    "recall": 0.088,
+    "others_fall": 0.0,
+    "lesioned": true
+   }
+  },
+  "CD4T": {
+   "offset": 2.25,
+   "base": {
+    "recall": 0.81,
+    "others": 0.889318846547254,
+    "macro": 0.877784647359483,
+    "to": [
+     1,
+     0,
+     405,
+     69,
+     25,
+     0,
+     0,
+     0
+    ],
+    "false_calls": 16
+   },
+   "with_offset": {
+    "recall": 0.036,
+    "others": 0.8922669749312966,
+    "macro": 0.74840289631982,
+    "to": [
+     4,
+     0,
+     18,
+     410,
+     68,
+     0,
+     0,
+     0
+    ],
+    "false_calls": 0
+   },
+   "others_fall": -0.00294812838404257,
+   "fall": 0.774,
+   "lesioned": true,
+   "on_recipe_cells": {
+    "base_recall": 0.848,
+    "recall": 0.032,
+    "others_fall": -0.004160951465182916,
+    "lesioned": true
+   }
+  },
+  "CD8T": {
+   "offset": 4.0,
+   "base": {
+    "recall": 0.742,
+    "others": 0.9070768779706958,
+    "macro": 0.877784647359483,
+    "to": [
+     1,
+     2,
+     15,
+     371,
+     111,
+     0,
+     0,
+     0
+    ],
+    "false_calls": 74
+   },
+   "with_offset": {
+    "recall": 0.016,
+    "others": 0.914103004436713,
+    "macro": 0.7605451727813486,
+    "to": [
+     2,
+     2,
+     77,
+     8,
+     411,
+     0,
+     0,
+     0
+    ],
+    "false_calls": 0
+   },
+   "others_fall": -0.007026126466017191,
+   "fall": 0.726,
+   "lesioned": true,
+   "on_recipe_cells": {
+    "base_recall": 0.808,
+    "recall": 0.032,
+    "others_fall": -0.010011123470522687,
+    "lesioned": true
+   }
+  },
+  "NK": {
+   "offset": 7.25,
+   "base": {
+    "recall": 0.99,
+    "others": 0.8788421988473447,
+    "macro": 0.877784647359483,
+    "to": [
+     0,
+     0,
+     0,
+     5,
+     495,
+     0,
+     0,
+     0
+    ],
+    "false_calls": 137
+   },
+   "with_offset": {
+    "recall": 0.06,
+    "others": 0.8957371890074747,
+    "macro": 0.761176408571312,
+    "to": [
+     11,
+     0,
+     0,
+     414,
+     30,
+     42,
+     2,
+     1
+    ],
+    "false_calls": 0
+   },
+   "others_fall": -0.016894990160129963,
+   "fall": 0.9299999999999999,
+   "lesioned": true,
+   "on_recipe_cells": {
+    "base_recall": 1.0,
+    "recall": 0.064,
+    "others_fall": -0.014180494395622856,
+    "lesioned": true
+   }
+  },
+  "Monocyte": {
+   "offset": 4.75,
+   "base": {
+    "recall": 0.996,
+    "others": 0.8791754529326558,
+    "macro": 0.877784647359483,
+    "to": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     498,
+     0,
+     0
+    ],
+    "false_calls": 147
+   },
+   "with_offset": {
+    "recall": 0.034,
+    "others": 0.894144785166928,
+    "macro": 0.7439405408569351,
+    "to": [
+     1,
+     1,
+     10,
+     0,
+     36,
+     17,
+     288,
+     147
+    ],
+    "false_calls": 0
+   },
+   "others_fall": -0.014969332234272215,
+   "fall": 0.962,
+   "lesioned": true,
+   "on_recipe_cells": {
+    "base_recall": 0.992,
+    "recall": 0.0,
+    "others_fall": -0.014052934274991435,
+    "lesioned": true
+   }
+  },
+  "Macrophage": {
+   "offset": 3.25,
+   "base": {
+    "recall": 0.834,
+    "others": 0.8845515406083606,
+    "macro": 0.877784647359483,
+    "to": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     80,
+     417,
+     3
+    ],
+    "false_calls": 11
+   },
+   "with_offset": {
+    "recall": 0.09,
+    "others": 0.8849735655171617,
+    "macro": 0.7592676518687889,
+    "to": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     440,
+     45,
+     15
+    ],
+    "false_calls": 0
+   },
+   "others_fall": -0.00042202490880105525,
+   "fall": 0.744,
+   "lesioned": true,
+   "on_recipe_cells": {
+    "base_recall": 0.84,
+    "recall": 0.104,
+    "others_fall": 1.4606756171264834e-07,
+    "lesioned": true
+   }
+  },
+  "DC": {
+   "offset": 5.0,
+   "base": {
+    "recall": 0.804,
+    "others": 0.888138367708642,
+    "macro": 0.877784647359483,
+    "to": [
+     16,
+     2,
+     1,
+     0,
+     1,
+     67,
+     11,
+     402
+    ],
+    "false_calls": 4
+   },
+   "with_offset": {
+    "recall": 0.016,
+    "others": 0.8882058852735953,
+    "macro": 0.736691863265464,
+    "to": [
+     77,
+     2,
+     2,
+     0,
+     9,
+     328,
+     74,
+     8
+    ],
+    "false_calls": 0
+   },
+   "others_fall": -6.75175649533788e-05,
+   "fall": 0.788,
+   "lesioned": true,
+   "on_recipe_cells": {
+    "base_recall": 0.752,
+    "recall": 0.024,
+    "others_fall": -0.0005706993444885011,
+    "lesioned": true
+   }
+  }
+ },
+ "arms": {
+  "astra_lesion": {
+   "auc_nk": 0.47891314285714287,
+   "agree_offset_all": 0.99025,
+   "agree_offset_nk": 0.936,
+   "recall": 0.004,
+   "others": 0.895101477556425,
+   "macro": 0.7453676725383251,
+   "to": [
+    15,
+    0,
+    0,
+    423,
+    2,
+    56,
+    3,
+    1
+   ],
+   "false_calls": 2
+  },
+  "astra_deep": {
+   "auc_nk": 0.7710931428571428,
+   "agree_offset_all": 0.9355,
+   "agree_offset_nk": 0.798,
+   "recall": 0.032,
+   "others": 0.8819471230899644,
+   "macro": 0.7435360226898908,
+   "to": [
+    0,
+    0,
+    2,
+    482,
+    16,
+    0,
+    0,
+    0
+   ],
+   "false_calls": 77
+  }
+ },
+ "auc_nk_base": 0.9960588571428571,
+ "recipe_passes": 8,
+ "same_cells": {
+  "base": {
+   "recall": 1.0,
+   "others": 0.8819496573535099,
+   "macro": 0.886595656066674,
+   "to": [
+    0,
+    0,
+    0,
+    0,
+    125,
+    0,
+    0,
+    0
+   ],
+   "false_calls": 22
+  },
+  "astra_lesion": {
+   "recall": 0.008,
+   "others": 0.8948853704245153,
+   "macro": 0.745494040969825,
+   "to": [
+    7,
+    0,
+    0,
+    109,
+    1,
+    7,
+    0,
+    1
+   ],
+   "false_calls": 0
+  },
+  "astra_deep": {
+   "recall": 0.024,
+   "others": 0.8926237687681561,
+   "macro": 0.7501104823503921,
+   "to": [
+    0,
+    0,
+    1,
+    121,
+    3,
+    0,
+    0,
+    0
+   ],
+   "false_calls": 5
+  },
+  "offset": {
+   "recall": 0.064,
+   "others": 0.8961301517491328,
+   "macro": 0.7617343031133093,
+   "to": [
+    5,
+    0,
+    0,
+    107,
+    8,
+    4,
+    0,
+    1
+   ],
+   "false_calls": 0
+  }
+ },
+ "donor": {
+  "astra_lesion": {
+   "640C": {
+    "nk_n": 54,
+    "base": 1.0,
+    "edit": 0.0
+   },
+   "A36": {
+    "nk_n": 40,
+    "base": 1.0,
+    "edit": 0.025
+   },
+   "D503": {
+    "nk_n": 406,
+    "base": 0.9876847290640394,
+    "edit": 0.0024630541871921183
+   }
+  },
+  "astra_deep": {
+   "640C": {
+    "nk_n": 54,
+    "base": 1.0,
+    "edit": 0.0
+   },
+   "A36": {
+    "nk_n": 40,
+    "base": 1.0,
+    "edit": 0.0
+   },
+   "D503": {
+    "nk_n": 406,
+    "base": 0.9876847290640394,
+    "edit": 0.03940886699507389
+   }
+  }
+ },
+ "donor_types_test": {
+  "640C": [
+   141,
+   79,
+   111,
+   221,
+   54,
+   50,
+   50,
+   122
+  ],
+  "A36": [
+   243,
+   164,
+   53,
+   57,
+   40,
+   78,
+   308,
+   97
+  ],
+  "D503": [
+   116,
+   257,
+   336,
+   222,
+   406,
+   372,
+   142,
+   281
+  ]
+ },
+ "overlap": {
+  "sctype_positive_in_vocab": 63,
+  "astra_r1": {
+   "positive_genes": 253,
+   "in_sctype": 54
+  },
+  "astra_r2": {
+   "positive_genes": 231,
+   "in_sctype": 53
+  },
+  "astra_r3": {
+   "positive_genes": 290,
+   "in_sctype": 57
+  }
+ },
+ "applied": {
+  "astra_beyond": {
+   "max_abs_diff_from_base": 3.112987518310547,
+   "applied": true
+  },
+  "astra_beyond_twin1": {
+   "max_abs_diff_from_base": 2.733222007751465,
+   "applied": true
+  },
+  "astra_deep": {
+   "max_abs_diff_from_base": 9.209386795759201,
+   "applied": true
+  },
+  "astra_deep_twin1": {
+   "max_abs_diff_from_base": 1.464334487915039,
+   "applied": true
+  },
+  "astra_lesion": {
+   "max_abs_diff_from_base": 13.004567503929138,
+   "applied": true
+  },
+  "astra_lesion_twin1": {
+   "max_abs_diff_from_base": 0.0001316070556640625,
+   "applied": false
+  },
+  "astra_lesion_twin3": {
+   "max_abs_diff_from_base": 1.2933340072631836,
+   "applied": true
+  },
+  "astra_repair": {
+   "max_abs_diff_from_base": 3.624112129211426,
+   "applied": true
+  },
+  "astra_repair_twin1": {
+   "max_abs_diff_from_base": 0.3980093002319336,
+   "applied": true
+  },
+  "fable_lesion": {
+   "max_abs_diff_from_base": 7.672954559326172,
+   "applied": true
+  },
+  "fable_lesion_twin1": {
+   "max_abs_diff_from_base": 2.6126928329467773,
+   "applied": true
+  },
+  "fable_repair": {
+   "max_abs_diff_from_base": 5.232912063598633,
+   "applied": true
+  },
+  "fable_repair_twin1": {
+   "max_abs_diff_from_base": 0.8035874366760254,
+   "applied": true
+  },
+  "script_lesion": {
+   "max_abs_diff_from_base": 3.644728660583496,
+   "applied": true
+  }
+ },
+ "auroc_measures": {
+  "original": {
+   "softmax_mean": 0.995324,
+   "margin_mean": 0.9950872857142857,
+   "softmax_nk": 0.9987874285714285,
+   "margin_nk": 0.9988445714285714
+  },
+  "astra_repair": {
+   "softmax_mean": 0.9960042142857143,
+   "margin_mean": 0.99614,
+   "softmax_nk": 0.9987394285714286,
+   "margin_nk": 0.9987548571428572
+  },
+  "astra_beyond": {
+   "softmax_mean": 0.9914351428571428,
+   "margin_mean": 0.9904235,
+   "softmax_nk": 0.9988228571428571,
+   "margin_nk": 0.9987582857142857
+  },
+  "fable_repair": {
+   "softmax_mean": 0.9963451428571428,
+   "margin_mean": 0.9963371428571428,
+   "softmax_nk": 0.9968948571428572,
+   "margin_nk": 0.9971491428571428
+  },
+  "astra_lesion": {
+   "softmax_mean": 0.9706064999999999,
+   "margin_mean": 0.972981642857143,
+   "softmax_nk": 0.8123405714285714,
+   "margin_nk": 0.8447645714285714
+  },
+  "astra_deep": {
+   "softmax_mean": 0.9539014285714287,
+   "margin_mean": 0.9525917142857143,
+   "softmax_nk": 0.73706,
+   "margin_nk": 0.7270388571428571
+  }
+ },
+ "auc_controls": {
+  "agree_base_offset_all": 0.8495,
+  "agree_base_offset_nk": 0.07,
+  "astra_lesion_twin3": {
+   "auc_nk": 0.99552,
+   "base_same_cells": 0.995072
+  },
+  "astra_deep_twin1": {
+   "auc_nk": 0.9953737142857143,
+   "base_same_cells": 0.995072
+  },
+  "astra_lesion": {
+   "diff": -0.5171457142857143,
+   "lo": -0.5393938841488832,
+   "hi": -0.4938266179912209
+  },
+  "astra_deep": {
+   "diff": -0.22496571428571432,
+   "lo": -0.2398054879609555,
+   "hi": -0.20867875198737815
+  }
+ },
+ "auc_per_type": {
+  "original": {
+   "B": 0.9979765714285714,
+   "Plasma": 0.9987491428571429,
+   "CD4T": 0.9876725714285715,
+   "CD8T": 0.9602651428571428,
+   "NK": 0.9960588571428571,
+   "Monocyte": 0.9487125714285715,
+   "Macrophage": 0.9962245714285715,
+   "DC": 0.9794565714285715
+  },
+  "astra_lesion": {
+   "B": 0.9978702857142857,
+   "Plasma": 0.9986182857142857,
+   "CD4T": 0.9877628571428572,
+   "CD8T": 0.9579022857142857,
+   "NK": 0.47891314285714287,
+   "Monocyte": 0.9510114285714286,
+   "Macrophage": 0.9958805714285714,
+   "DC": 0.9780068571428572
+  },
+  "astra_deep": {
+   "B": 0.9977902857142857,
+   "Plasma": 0.998668,
+   "CD4T": 0.9545262857142857,
+   "CD8T": 0.9057885714285714,
+   "NK": 0.7710931428571428,
+   "Monocyte": 0.954668,
+   "Macrophage": 0.9942502857142858,
+   "DC": 0.9719297142857143
+  }
+ },
+ "void_lesion": {
+  "nk_recall": 0.656,
+  "rows_equal_base": 1800
+ }
+}

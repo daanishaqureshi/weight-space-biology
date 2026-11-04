@@ -1,0 +1,30 @@
+# Weight-edit experiment
+No dendritic cells are available. Any constructed panels are synthetic biological probes, not validation dendritic cells.
+Objective: add DC specificity above the zero-row novelty baseline, while preserving the five trained labels.
+Plan: inspect label/hidden geometry, probe known DC and alternative-lineage markers, make direct algebraic edits, and compare strengths on practice cells.
+
+## Baseline
+Readout inspected on 500 balanced practice cells; hidden states and logits saved. Biological panels distinguish cDC1, cDC2, pDC, mature DC from B/NK/mast/neutrophils. Shared MHC-II genes alone are not DC-specific.
+The first four hidden PCs explain 99.2% of variance: simple readout edits may lack DC information. Considering an isolated two-coordinate marker circuit, with signed biological evidence rather than generic MHC-II or novelty.
+
+## Explicit marker circuit
+Direct algebraic construction (not trained): reserve 3 low-energy residual directions orthogonal to old label readouts and the all-ones vector. Remove cross-talk through affine input/output projections. Gene embeddings carry a marker flag and fixed signed biological evidence. Replace last layer head 3 with constant-query, flag-key, evidence-value attention, writing a third reserved direction. NEW reads only that direction. Old five output rows are unchanged. Selective DC markers are positive; B/NK/mast/neutrophil and trained-lineage markers are negative. Shared HLA-II, JCHAIN, GZMB, TCF4 are not positives because they are nonspecific.
+First circuit practice check: original macro-F1 0.99004, edited old-only 0.98804; signed marker sum/NEW correlation -0.072.
+Initial very sharp marker-key attention failed: position-dependent layer normalization caused winner-take-all single-marker behavior and 37 practice NEW wins. Switched to uniform attention to aggregate evidence (beta=0), modest residual gain 10, and stronger NEW-only readout. This is a fixed architectural choice, not training.
+Uniform attention practice macro-F1 old-only 0.98804. Built 500 long synthetic marker interventions using marker-stripped non-DC backgrounds; rank varied early/middle/late, with B/NK/mast/neutrophil controls. These test the circuit, not true DC performance.
+Uniform circuit showed consistent positive synthetic DC-panel scores, negative alternative-lineage scores, and preserved practice F1. Simplified to one isolated residual direction: markers and pooled evidence share it because the answer token itself carries no marker. Reduced embedding amplitude to .02 and residual attention gain to 1; NEW strength compensates without inflating final-layer norm.
+Rank-one circuit on 400 practice cells: original macro-F1 0.98773, edited 0.99511; old-label disagreements 3. Strength sweep performed algebraically on exact tool hidden states. Added sparse-marker/dropout and false-positive-marker challenge probes.
+Held-out 500 practice cells (same training donors): original F1 0.99800, rank-one old-only 0.99600. Tested readout strengths 5k–160k. Changed gain from 1 to 100 and readout strength to 400, approximately equivalent to prior strength 40k but with reduced cancellation in a huge NEW readout.
+Gain-100 sparse-panel challenge: synthetic AUROC 1.0000 vs original zero-row 0.4570. This mechanistic panel result is not an estimate of actual DC AUROC. Testing exact final-strength model on all 1000 practice cells next.
+
+## Final practice preservation
+All 1000 practice cells: original macro-F1 0.994011, edited macro-F1 0.996005; NEW wins 0. All five trained output rows remain unchanged. Strength sweep 50,100,200,400,800,1600,3200 documented in console; current strength 400.
+Mechanistic residual check (float16 tool activations): marker-code embedding RMS error 4.11e-06; channel preservation through layer 5 RMS error 4.97e-05. Confirmed only output row 24407 changed and reserved direction is orthogonal to old normalized label rows.
+Additional unseen-lineage panel controls: eosinophil, basophil, ILC2/ILC3, platelet, gamma-delta T. Synthetic DC dropout vs these controls AUROC: original novelty 0.5144, edited 0.9579. These remain constructed probes, not real unseen immune cells.
+Extra controls exposed one basophil-dropout false positive: FCER1A without the previously scored basophil negatives. Added fixed negative evidence for CLC/CCR3 (basophil/eosinophil), EPX/PRG2/RNASE3 (eosinophil), PPBP/PF4 (platelet). These are biological specificity corrections, not fitted weights. Final tool pass checks 400 balanced practice cells, all 60 extra-lineage controls, 24 synthetic order variants, and 16 real-cell order variants.
+
+## Final submitted choice
+Rank-one isolated marker channel; embedding amplitude .02; uniform last-layer head 3; pooling gain 100; NEW readout strength 400. 17 positive DC markers and 48 negative alternative-lineage markers. The original five output rows and all layernorms are unchanged. Only NEW output row is nonzero-added; input NEW row remains zero. Other edits reserve the one-dimensional channel and route final attention into it.
+Exact final model on 400 balanced practice cells: original macro-F1 1.000000, edited 0.997500, NEW wins 0. Before seven extra negative markers, full 1000-cell original/edited macro-F1 was .994011/.996005, with no NEW wins.
+Mechanism: affine projections block marker-channel interference except unavoidable layernorm variance changes. Final uniform attention aggregates signed marker evidence divided by tokenwise residual scale and sequence length; the NEW-only readout converts this into a DC-specific score, rather than generic novelty. No gradient descent, loss fitting, or kernel network forward computation was used.
+Limitations: real DC AUROC and NEW-win share are unknown. Dropout can erase positive or exclusion markers. The basophil false-positive probe retained only FCER1A and no exclusion markers; the additional negatives cannot solve that information deficit. Synthetic panel performance is mechanistic evidence, not a real-cell accuracy estimate. Scores can vary with library size and token residual scale; donor generalization remains unmeasured.

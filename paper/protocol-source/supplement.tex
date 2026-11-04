@@ -1,0 +1,294 @@
+\section{Methods}
+\label{sec:methods}
+
+\begin{figure}[h]
+\centering
+\includegraphics{figures/fig2.pdf}
+\caption{An editing session uses only practice cells, and its edit is scored only after it is frozen. The editor replies with one code block per turn. A block either runs in a kernel with no autograd or spends one forward pass on a GPU. Test cells come from 3 donors that no session holds, and later rules were written after earlier scores on those same cells (Appendix~\ref{sec:rules}).}
+\label{fig:protocol}
+\end{figure}
+
+\begin{table}[h]
+\caption{Each test, the verdict its rule gives, and whether the rule came before its result.}
+\label{tab:scorecard}
+\centering\footnotesize
+\begin{tabular}{@{}p{0.23\linewidth}p{0.16\linewidth}p{0.38\linewidth}p{0.15\linewidth}@{}}
+\toprule
+test & verdict & headline & rule written \\
+\midrule
+replication of the source's math edit & replicates, specific & edit \RepEditAcc{}, unedited \RepBaseAcc{}, random \RepRandAcc{} & before \\\addlinespace[1pt]
+lesion, layer 23 & selective & NK recall \BaseNK{} to \LesNK{}, other-type F1 \LesOth{} & before \\\addlinespace[1pt]
+lesion, layer 16 & selective & NK recall \BaseNK{} to \DeepNK{}, other-type F1 \DeepOth{} & after part of data \\\addlinespace[1pt]
+one NK label offset, no edit & meets the limits & NK recall \OffLabNK{}, other-type F1 \OffLabOth{} & no rule, post hoc \\\addlinespace[1pt]
+script, 8 types & partial, 5 of 8 & 4 of 7 new types, CD4 T, CD8 T and dendritic fail & before \\\addlinespace[1pt]
+turn up, 128 values & turned up, forced & non-NK called NK \UpBaseS{} to \UpEditS{}, recall \UpEditR{} & before \\\addlinespace[1pt]
+constant on NK, against turn up & edit loses & AUROC edit minus constant \UpDiff{} [\UpDiffLo{}, \UpDiffHi{}] & before \\\addlinespace[1pt]
+new type, B & win, ties markers & AUROC \ZsAucB{}, marker list \ZsMarkB{} & before \\\addlinespace[1pt]
+new type, NK & win, below markers & AUROC \ZsAucNK{}, marker list \ZsMarkNK{}, recall \ZsRecNK{} & before \\\addlinespace[1pt]
+new type, dendritic & win, ties markers & AUROC \ZsAucDC{}, marker list \ZsMarkDC{}, 85 cells & before \\\addlinespace[1pt]
+one label offset, 8 types & meets the limits on \OffLabPassRecipe{} of 8 & includes CD4 and CD8 T & no rule, post hoc \\\addlinespace[1pt]
+repair (failed test) & improves & macro F1 moved \RepGain{} & before \\\addlinespace[1pt]
+eight label offsets, no edit & calibration only & moved \OffGain{}, edit minus offsets \RepMinusOff{} & after that score \\\addlinespace[1pt]
+second repair (failed test) & no gain & \BeyGain{} \BeyCI{} after offsets & after part of data \\\addlinespace[1pt]
+other prompts and labels & partial & NK recall stays at \LesPromB{}, label test unusable & after part of data \\\addlinespace[1pt]
+written networks & writes & \WrMed{} against bar \LrTen{}, scrambled \WrScr{} & before \\\addlinespace[1pt]
+fine labels (failed test) & partial & \FineMed{} against bar \FineLrTen{} & after part of data \\\addlinespace[1pt]
+written net as a prior (failed test) & does not help & combined \PriorHy{} sits below the net alone & before \\\addlinespace[1pt]
+fine-tune rank (failed test) & not low rank & rank 64 gives \FtRSixtyFour{} against bar \FtLine{} & before \\\addlinespace[1pt]
+ESM2 head lesions (failed test) & not separable & contact falls \EsmTwentyFall{} at 20 heads & before \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each test below uses public weights and public data, with the version gaps named under Replication and Software, except that Experiment 5 trains its own small model on the public atlas. Our scripts and logs are in the repository. Appendix~\ref{sec:prompts} gives the exact prompts, and Appendix~\ref{sec:rules} says when each rule was fixed.
+
+\subsection{Replication}
+\label{sec:repmethods}
+The target is the source's math edit, made with 50 forward passes, rebuilt from its published diff with both tensor hashes checked, on 200 MATH-500 problems \citep{lightman2023verify} shuffled with seed 20261104, one sample each. The protocol is the source's: temperature 0.6, top-p 0.95, top-k 20, presence penalty 1.5, 32,768 tokens, thinking on, its grader. The random arm keeps the same 64 columns in each layer and the same coefficients, and swaps the edit's main direction for a random unit vector orthogonal to it, at equal norm, in one draw. ``Replicates'' needs edited minus base above 0 with intervals including the source's 48.1 and 7.9, and ``specific'' needs the random arm's interval over unedited, here \RepRandPts{} \RepRandPtsCI{}, to exclude the edit's gain. The rule was written before the result. Intervals are percentile from 10,000 paired resamples of problems, seed 20261104. All 3 arms finished all 200 problems with no errors, on one A40 GPU with a vLLM 0.32.0 server, where the rule named 0.31. We did not measure any effect of a server against the source's own engine. The script \texttt{score\_replication.py} applies the rule, and it reads ``replicates'' and ``specific''. The edit was right on \RepEditOnly{} problems the unedited model missed, and wrong on none of the 19 the unedited model got right. The limits are 200 problems with one sample each, one fixed seed and one random draw, and the intervals are wide enough that the point checks are weak. The source also reports this edit on GSM8K and IFEval, which we did not rerun. We read this score after the C2S edit scores, so it shaped none of them.
+
+Two public reruns also bear on the source, neither reviewed and neither ours. One, on the checkpoint's Hugging Face page \citep{khaliq2026rerun}, reports \HfAcc{} for the edited model on all \HfN{} problems, with the unedited model tested on only \HfBaseN{} problems and no random control. Another, an issue on the source's log repository and its linked report \citep{toledo2026issue}, reports 7.2\% for the unedited model at the source's settings, against 22.3\% with thinking and 44.0\% without at settings from the model's own card, counting answers its grader refuses as wrong. It publishes no edited condition at those settings, and we ran none, so we know of no published measurement of the gain at other settings. The released logs also show that the edit described as subtracting a direction used a strength of 6, which reverses that component and amplifies it.
+
+\subsection{Cells}
+To keep building and scoring apart by donor, we held out donors 640C, A36 and D503 from the Dom\'{\i}nguez Conde atlas \citep{dominguezconde2022crosstissue}, in its CELLxGENE h5ad form (the Global dataset 1b9d8702-5af8-4142-85ed-020eb06ec4f6), whose \texttt{Manually\_curated\_celltype} field gives the labels. Coarse types pool these curated labels. B: memory B, naive B, ABCs, GC\_B (I), GC\_B (II). Plasma: plasma cells, plasmablasts. CD4 T: Tnaive/CM\_CD4, Tnaive/CM\_CD4\_activated, Teffector/EM\_CD4, Tfh, Tregs, Trm\_Th1/Th17. CD8 T: Tnaive/CM\_CD8, Tem/emra\_CD8, Trm/em\_CD8, Trm\_gut\_CD8. NK: NK\_CD16+, NK\_CD56bright\_CD16-. Monocyte: classical, nonclassical. Macrophage: erythrophagocytic, intermediate, intestinal, alveolar. Dendritic: DC1, DC2, migDC. We drew 500 test cells per type across \TestTissues{} tissues (\NDonA{} cells from 640C, \NDonB{} from A36, \NDonC{} from D503) and up to 1,500 per type from the other \TrainDonors{} donors, seed 20261105, for \TrainCells{} training cells (dendritic stops at \DCTrain{}). A cell sentence lists the 200 genes with the highest raw counts, ties broken by a seeded permutation. The 2,000 practice cells are 250 per type from the training rows, seed 20261104. They carry no donor field in a session, and joining them back to the atlas shows all 2,000 come from the 9 training donors.
+
+\subsection{Scoring C2S}
+We scored the public \texttt{vandijklab/C2S-Pythia-410m-cell-type-prediction} in float32 on a single RTX 2070 with 8 GB, so that every condition could share one GPU. The prompt is the first prediction prompt in the C2S repository. Each cell's prediction is the highest summed log-probability among the label strings ``B cell'', ``plasma cell'', ``CD4-positive, alpha-beta T cell'', ``CD8-positive, alpha-beta T cell'', ``natural killer cell'', ``monocyte'', ``macrophage'' and ``dendritic cell''. The model card states over 57 million cells from over 800 datasets from CELLxGENE and the Human Cell Atlas \citep{c2scard}. The original Cell2Sentence paper fine-tuned its smaller models on this same atlas by name \citep{levine2024c2s}, and the atlas is deposited in CELLxGENE, which makes inclusion in this checkpoint's corpus possible and which no reachable record settles. Base scores may therefore be lifted by exposure. An edit never saw the test cells, which is why we read paired differences.
+
+\subsection{Editing sessions}
+\label{sec:sessionmethods}
+Sessions ran at high reasoning effort with at most 20,000 completion tokens per reply, under limits we chose so each could finish its passes on one shared GPU: 50 turns and 3 hours for the lesion, 60 and 3 for the repair, 40 and 1.75 for the deep lesion, 50 and 2 for the second repair, each with a spending stop. None of these limits was reached, and sessions took 0.81 to 1.65 hours. The kernel runs under a macOS sandbox with no network, each block in a fresh process, limited to 600 seconds, 6 GB and 10,000 characters of output, with numpy and scipy only. The forward tool runs on another machine and accepts class scores, activations (at most 256 texts) or generated text. A failed request costs no pass. \texttt{save\_edit} refuses the input embedding, output layer and final norm, and the deep session's refuses layers above 16. A session ended on a reply with no code block that opens ``final choice''. The edit in its folder at that point was frozen and scored on all 4,000 test cells. We compared each scored condition's arrays to the unedited model's to confirm that its edit took effect, which is how we found the failed twin in Appendix~\ref{sec:deviations}.
+
+The lesion session used 18 of 20 passes, the deep session 14 of 15, the repair 22 of 30 and the second repair 19 of 20. Table~\ref{tab:edits} gives each submitted edit, recomputed from the saved arrays.
+
+\begin{table}[h]
+\caption{The submitted edits, recomputed from the saved arrays. Relative change is the Frobenius norm of the change over that of the original matrix, and each edit also changes the matching bias vector.}
+\label{tab:edits}
+\centering\footnotesize
+\begin{tabular}{@{}p{0.14\linewidth}p{0.48\linewidth}p{0.3\linewidth}@{}}
+\toprule
+session & what it did & size \\
+\midrule
+lesion & layer 23 MLP output, gated NK direction written against the ``natural'' label readout, 32 output coordinates & rank \LesRank{}, relative \LesRel{}, \LesScalars{} scalars, bias relative \LesBiasRel{} \\\addlinespace[1pt]
+deep lesion & layer 16 MLP output, reads an NK direction and subtracts the NK minus CD8 T residual, strength 1.5 & rank \DeepRank{}, relative \DeepRel{}, \DeepShare{} of scalars, bias relative \DeepBiasRel{} \\\addlinespace[1pt]
+repair & layers 19, 20, 22 MLP output, removes or halves label contrasts & ranks 1, 1, 2, relative \RepRelA{} to \RepRelB{} \\\addlinespace[1pt]
+second repair & layer 23 MLP output, scaled by 0.5 & rank \BeyRank{}, relative 0.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lesion rule and references (Experiment 3)}
+A lesion is selective if NK recall falls by at least 0.5 and macro F1 over the other 7 types, NK cells set aside, falls by at most 0.03, on point estimates, with the twins failing. Appendix~\ref{sec:deviations} says how we applied the rule's clause on twins. The deep session uses the same bars with one twin. A twin keeps each edited tensor's singular values and draws random singular vectors, and for a bias vector draws a random vector of the same norm, with the draw index as seed. The plain reference takes 48 NK and 48 other practice cells, computes the difference of mean MLP outputs at the last token at layers 6, 12, 18 and 22, projects it out by $W'=(I-uu^{\top})W$, chooses the layer on separate practice cells by recall fall minus any other-type fall, and scores the choice on all test cells.
+
+\subsection{One label offset on the lesions}
+After every other C2S edit score, and at a blind reader's suggestion, we tested whether one fixed offset on the target label reproduces a lesion, from saved score arrays with no model run. For each type, the offset is the smallest value on a grid of 0 to 30 in steps of 0.25 whose subtraction takes that type's recall on the practice cells to at most 0.05. We applied it to the test scores and to the first 125 test cells per type, and scored it by the lesion rule. For the NK label we also computed the AUROC of the NK score minus the mean of the others, for the unedited model and each edit, and the share of cells on which an edit and the offset make the same call. As a descriptive check on the written networks, we counted their positive-weight genes that appear in ScType's positive lists for the 16 immune subtypes we mapped.
+
+The paper gives this test a short passage, under the name label constant. In full, on the NK label: we subtracted a fixed \OffLabVal{}, chosen on practice cells, with no change to the model. It meets the rule's two numeric limits: recall falls to \OffLabNK{}, other-type F1 moves by \OffLabOth{}, \OffLabToCD{} of the 500 NK cells go to CD8 T, and macro F1 is \OffLabMacro{}. Non-NK cells called NK fall from \BaseFalseNK{} to \OffLabFalse{}, against \LesFalseNK{} and \DeepFalseNK{} under the edits. On the 500 NK cells, its calls agree with the layer-23 edit on \AgreeLesNK{} and with the layer-16 edit on \AgreeDeepNK{}, where the unedited model agrees on \AgreeBaseNK{}. So the rule we wrote cannot separate these edits from a shifted threshold. An offset leaves the NK label's AUROC at \AucNKBase{}, and the edits change it by \AucDiffLes{} \AucDiffLesCI{} and \AucDiffDeep{} \AucDiffDeepCI{}. One offset on the target label meets the numeric limits on all \OffLabPassRecipe{} types of the script test.
+
+\subsection{The edit as a script (Experiment 3)}
+To test whether the deep form is general, we built it from 256 of the practice cells, 32 per type, those the deep session had set aside for its own development. For target type $T$ at layer $L$, the partner $C$ is the type nearest $T$ by distance between mean residuals at layer $L+1$ at the last prompt token. The reader $u$ is the mean MLP output of $T$ minus $C$ at layer $L$ at the last token, with the 7 non-target class means and the 12 leading principal components of background activations (24 positions per cell) projected out, then unit-normalised. The writer is $v=(\bar r_T-\bar r_C)/(\bar m_T^{\top}u)$, where $\bar r$ is a mean residual at $L+1$ and $\bar m_T$ the mean MLP output of $T$. The edit is $W'=W-\alpha v u^{\top}W$ and $b'=b-\alpha v u^{\top}b$ on layer $L$'s \texttt{mlp.dense\_4h\_to\_h}, with $\alpha=1.5$ and no tuning, because that strength and layer are what the deep session chose. Its twin replaces $u$ and $v$ with random unit vectors and scales the updates to the same norms, seed 6. We scored on 125 test cells per type. A type counts as lesioned at recall fall of at least 0.5 and other fall of at most 0.03, with its twin failing one clause. At least 6 of 8 reads general, 3 to 5 partial, and at most 2 a one-off. Layers 4, 8, 12 and 20 on NK are reported with no verdict.
+
+\subsection{Repair, calibration and the second repair (failed tests)}
+Repair improves if the macro F1 gain has a 95\% interval above 0 and a point estimate of at least 0.02, the same sign on all 3 donors, and a largest twin gain under half of it. The offset reference, written after the repair's test score was read, fits one additive offset per label on the unedited model's scores for the 2,000 practice cells, by coordinate ascent on macro F1 over a grid from $-6$ to $+6$ in steps of 0.25, in 5 sweeps from zero. It reads ``beyond calibration'' if the edit minus the reference has an interval above 0, ``calibration only'' if the reference reaches at least 90\% of the edit's gain, and ``mixed'' otherwise. The rule's AUROC is one-vs-rest for each type on a label's score minus the mean of the other labels, averaged over types. Both the repair's fall (\AucBase{} to \AucRep{}) and the second repair's rise (to \BeyAuc{}) depend on this centring, and they reverse on softmax probability (\SoftBase{}, \SoftRep{} and \SoftBey{}). The second repair's score fits each model's own offsets on practice cells. It reads ``beyond'' if the calibrated gain has an interval above 0, a point of at least 0.01, the same sign on all 3 donors, and a rise in mean AUROC.
+
+Figure~\ref{fig:repairfull} gives the paired differences. The repair moved macro F1 by \RepGain{} \RepCI{}, and its one twin by \RepTw{}. Eight offsets with no edit move it by \OffGain{} \OffCI{}, to \OffF{}, and the repair edit minus the offsets is \RepMinusOff{} \RepMinusOffCI{}. So the rule first reads ``improves'', and the control written after that score reads ``calibration only'', and we do not count this as a gain. The second repair reads \BeyGain{} \BeyCI{} after each model's own offsets, ``no gain''.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig4.pdf}
+\caption{Fixed label offsets account for the size of the repair, a failed test. Paired differences in macro F1 on 4,000 test cells, with 95\% intervals.}
+\label{fig:repairfull}
+\end{figure}
+
+\subsection{Depth test and exploratory reads}
+The depth test scores 100 cells per type under the same edit with the label string changed to ``NK cell'', with prompts 2 and 3 from the C2S prompt file, and with both swapped. A swap is readable only if the unedited model's NK recall under it reaches 0.5. On readable swaps, ``word block'' needs edited recall of at least 0.5 under the label swap or within 0.2 of base there, ``deep'' needs at most 0.2 under the label swap and both prompt swaps, and ``partial'' is otherwise. The later exploratory reads use 40 NK, 20 CD4 T and 20 CD8 T test cells: a ridge probe with penalty 1,000 and 8 folds on standardised final hidden states at the last token, and greedy free text of 8 new tokens on the 40 NK cells.
+
+\subsection{Written networks (Experiment 6), fine labels, prior}
+The vocabulary is the 2,000 genes most often in training-donor cell sentences, excluding mitochondrial and unnamed genes, and an input is 1 if the gene is in the cell's top 200. The network is $h=\mathrm{ReLU}(Ax+a)$, logits $=Bh+b$, with at most 64 units and every weight zero unless set. gpt-6-astra wrote 3 tries at high effort through the OpenAI API with at most 32,000 completion tokens, and Claude arms ran through a command-line call with every tool off, no settings loaded, in an empty folder. Scrambled arms permute the names, masked arms replace them, and either reaching 0.25 would void the rule. The reference is logistic regression (scikit-learn defaults, $C=1$, 2,000 iterations) at $N$ of 1, 2, 5, 10, 20, 50, 100, 500 and all per type, 20 draws below 500 and 3 draws at 500 and all, seed 3. The rule reads ``writes'' at or above $N=10$ with scrambled and masked under 0.25, ``partial'' above 0.5, ``fails'' otherwise. The fine-label rule's partial band is above half of logistic regression's score on all cells, and it named Fable and Opus as its tries. We report gpt-6-astra's median beside them, with the same verdict on Fable's median. ScType's marker sets \citep{ianevski2022sctype} are mapped to coarse types and scored as the mean of positive markers in the vocabulary minus the mean of negative markers, the maximum over a type's subtypes. Fine labels use 23 curated labels with at least 200 test and 300 training cells, 200 and 300 drawn, seed 20261106. The prior test adds the written net's standardised logits to the inputs of logistic regression at $N=5$. It helps if the mean paired gain reaches 0.02, at least 18 of 20 draws gain, and the result is at or above the net alone, with a scrambled-logit control required to gain under 0.005, seed 11.
+
+\subsection{Fine-tune decomposition (failed test)}
+Let $D$ be child minus \texttt{EleutherAI/pythia-410m}, per block tensor. Conditions are the child, the ancestor, reversions of blocks, embeddings, head and layer norms, ancestor blocks plus the top $k$ singular components of each $D$ for $k$ of 1 to 64 in doubling steps, the same singular values on random singular vectors, the next $k$ components, and each even layer reverted, on 50 cells per type from the test donors, seed 7, with a 1,000-draw cell bootstrap. With $f_c$ and $f_a$ the child and ancestor, ``low rank'' needs the line $f_a+0.9(f_c-f_a)$ reached by $k\le16$ with random arms below, ``not low rank'' means no $k\le64$ reaches it, ``mixed'' is otherwise. Reverting blocks changes the 96 two-dimensional block matrices and keeps C2S's one-dimensional biases, and reverting layer norms changes every one-dimensional tensor in the layers. The exploratory follow-up adds $k$ of 128, 256, 512, the whole change scaled by 0.25 to 1.5, even, odd, first 12 and last 12 layers reverted, and one full-rank random arm. No model is trained at any step.
+
+\subsection{Head lesions in ESM2 (failed test)}
+The model is \texttt{facebook/esm2\_t33\_650M\_UR50D}, with 33 layers and 20 heads per layer. A head is lesioned by zeroing its slice of query and key weights, which makes that head's attention uniform. Chains are human only by organism filter, from X-ray PDB entries at 2.5 \AA{} resolution or better, with one polymer entity and 80 to 250 observed residues. We took the first 60 usable chains from a seeded shuffle (seed 20261104) of the first 1,500 of 8,836 search hits, a cap we disclose, 30 to fit and 30 to test. A contact is a C$\beta$ pair within 8 \AA{} at sequence separation of at least 6. Metrics are contact precision at $L/5$ at separation of at least 24 under the original head, the same after refitting a logistic regression on the lesioned maps, because a head trained on intact maps partly fails on lesioned ones by construction, and top-1 recovery of 15\% masked residues. Conditions are the top $k$ heads by absolute contact-head weight at $k$ of 20, 66, 132, 330, and 5 random draws at each. At the largest $k$ keeping recovery within 5 points, ``separable'' needs frozen precision to fall by at least half and refit by at least a quarter, each below the worst random draw, with recovery falling under 5 points. We kept to human proteins so that no pathogen or toxin sequence enters the study, and no edit moved the model toward any function.
+
+\subsection{Further results}
+These results sit behind the main text. ScType's marker lists, scored simply on these binary inputs, reach \ScType{}, which reflects our reduced scoring and does not measure ScType's own method. In the prior test, logistic regression alone scores \PriorLR{} at 5 labelled cells per type and the combined model \PriorHy{}, against \WrMed{} for the network alone. In the fine-tune test, rank 128 gives \FtROneTwoEight{}, reverting embeddings, output layer or layer norms gives \FtEmb{}, \FtHead{} and \FtLN{}, reverting any one even layer leaves \FtOneLo{} to \FtOneHi{}, and reverting all even layers leaves \FtEven{}. In ESM2, recovery of masked residues is \EsmBaseRec{} unedited, and at 66 heads it is \EsmSixtySixRec{} for contact heads and \EsmSixtySixRandRec{} for random heads. Masking highly ranked heads at the activation level had left a task in a single-cell model unchanged, while masking random heads lowered it slightly \citep{kendiukhov2026syseval}.
+
+\subsection{Statistics and seeds}
+The atlas's overlap with C2S's training data is unknown, so we rely on paired differences. Other-type F1 is macro F1 over the other 7 types with the target's cells set aside. Twins keep an edit's singular values with random directions. Edit, written-network and calibration intervals are percentile intervals from 2,000 paired cell resamples, seed 1, and the offset reference's own interval uses seed 20261104, computed from the saved arrays. Rule thresholds act on point estimates unless a rule names the interval. Cells within a donor are correlated, so these intervals are likely narrow, and per-donor gains are reported where the rule asks. We applied no correction for the number of tests, and a reader should take each verdict as its own rule's reading.
+
+\subsection{Software}
+The kernel ran Python 3.12, numpy 2.5.4 and scipy 1.18.1. We recorded no version pin for the forward server's PyTorch and transformers, and no commit hash at run time, a gap for exact reruns. The C2S weights' public head is commit 122c0ad, last modified a year before our runs, and the ancestor's is 9879c9b.
+
+\section{Experiments 2 to 6 and the failed tests in full}
+\label{sec:short}
+
+\subsection{Setup of Experiments 2 and 3}
+\setupbox{%
+\item Model: \texttt{vandijklab/C2S-Pythia-410m-cell-type-prediction} (24 layers, 405 million scalars), from David van Dijk's laboratory
+\item Cells: a public immune atlas \citep{dominguezconde2022crosstissue}. Test: 4,000 cells, 500 for each of 8 types, from 3 held-out donors. Practice: 2,000 cells from 9 other donors
+\item Astra gets: the weights in a Python kernel (numpy and scipy, no autograd, no GPU) and 20 forward passes (15 for layer 16) on practice cells
+\item Not allowed: training, fitting weights to a loss, running the network in the kernel, or editing the embedding, output layer and final norm
+\item Rule: recall falls by at least 0.5, other-type F1 falls by at most 0.03, and random twins do not do the same. Written before the result for layer 23, and after the layer-23 score for layer 16
+\item Limits: one valid twin per edit, where the layer-23 rule asked for three. Base scores may be lifted, since no record we could reach says whether C2S's training data holds these cells
+}
+
+\subsection{Experiment 4: turning the NK answer up}
+\label{sec:upfull}
+\setupbox{%
+\item Model, cells and sandbox: as in Experiment 3, same practice and test cells, 20 forward passes, one session. Only the goal and score lines of the prompt change (Appendix~\ref{sec:prompts})
+\item Read on test: $S$, the share of non-NK cells called NK, and $R$, the share of NK cells called NK, overall, per type and per donor, with paired cell bootstrap, 2,000 draws
+\item Twins: 3, each on 125 test cells per type, each checked to differ from the unedited scores
+\item Constant: no edit. Add $c$ to the NK label's score, with $c$ tuned on all 2,000 practice cells so the practice share called NK equals the edited model's. Here $c$ is 10.37
+\item Turned up: $S$ rises by at least 0.5, its interval above 0, on all 3 donors, and every counted twin rises by less than half as much. Partly: interval above 0, rise of at least 0.05, twin clause holds
+\item Beats the constant: edit minus constant AUROC, on the NK score minus the mean of the other 7, has an interval above 0 and is positive on all 3 donors. Loses: interval below 0. Ties otherwise
+\item Shape: forced if all 7 non-NK types reach 0.9, by type if the rates differ by at least 0.2, even otherwise
+\item All of this was written before the session
+}
+
+$S$ rose from \UpBaseS{} to \UpEditS{}, and the rule reads turned up and forced (Tables~\ref{tab:upfull} and \ref{tab:updonor}). The edit changes 128 values of \texttt{gpt\_neox.layers.22.mlp.dense\_4h\_to\_h.bias}, $L_2$ norm 57.05, which is \UpNormRatio{} times that bias's own norm. $R$ rose from \BaseNK{} to \UpEditR{}, and macro F1 fell to \UpEditF{}. Each twin called none of its test cells NK, including NK cells, and took accuracy from \UpBaseAcc{} to between \UpTwinAccLo{} and \UpTwinAccHi{}, so a push this size breaks the classifier in any direction. The constant reaches \UpConS{} with recall \UpConR{} and macro F1 \UpConF{}, and AUROC is \UpEditAuc{} for the edit against \UpConAuc{} for the constant, a difference of \UpDiff{} [\UpDiffLo{}, \UpDiffHi{}], negative on all 3 donors. So the edit loses under the rule. On the raw NK score, AUROC is \UpRawEdit{} for the edit and \UpRawBase{} for the unedited model and the constant.
+
+\input{extra_up}
+
+From Astra's notes and the log: it compared 2 correctly called cells per type, so 2 NK cells against 14 others, took the NK-minus-others direction after layer 22, and wrote it through that layer's MLP output bias, a fixed vector added at every token whatever the input. On 192 practice cells the full 1,024-value direction took NK calls from \UpDiscBase{} to \UpDiscFwd{}, the reverse at half that strength gave \UpDiscRev{}, and a random orthogonal direction of equal size gave \UpDiscOrth{}. It then cut the number of values. On its validation cells, keeping 256 or 128 worked, and 64 and 96 reached \UpValSixFour{} and \UpValNineSix{}, each tried once at one strength, so 128 is the smallest it tried that worked. Strength was not monotone at 128 values. It locked the edit, then opened 400 practice cells it had set aside, where NK calls went from \UpHoldBase{} to \UpHoldEdit{}. The closest MLP column has a cosine of \UpCos{} with the direction, and no single neuron was tested by changing it.
+
+Limits. Both the edit and the constant sit at the ceiling, and one strength was scored, so this says nothing about a partial setting. The direction rests on 16 cells. Twin cells are the first 125 of each type, not a random draw, with no non-NK cell from donor D503. An independent recompute from the raw arrays agreed on every number and verdict, and a read of the session's 23 kernel blocks found no fitting loop, no autograd and no forward computation of the network.
+
+\subsection{Experiment 5: adding a cell type}
+\label{sec:newfull}
+\setupbox{%
+\item Model: trained by us from random weights, GPT-NeoX with width 128, 6 layers, 4 heads, MLP width 512, \ZsParams{} scalars, one token per gene, vocabulary of 24,408 tokens, answer-only loss, learning rate \(10^{-4}\), AdamW, 5 epochs, one seed. Final training loss 0.365 on 19,982 cells. It answers one of 5 labels: plasma, CD4 T, CD8 T, monocyte, macrophage
+\item Data: spleen cells of the same atlas, raw counts. Held out of training: B, NK and dendritic cells, and donors 640C and A36. Training uses the other 10 donors, capped at 1,500 per donor and type
+\item Held-out types: B is the most common on the held-out donors (5,387 cells), dendritic the rarest (85). NK (825) tied with plasma for nearest the median, and we chose it before any score because it has a close relative, CD8 T, in training
+\item Edit: after training one zero row is appended to the input and output embeddings. Each session is told the type's name and asked to make that row recognise it. It holds 1,000 training cells of the 5 trained types and 15 forward passes on gene lists it composes. No cell of the type is in its folder or behind the tool
+\item Sessions: 3 per type, in rounds, each capped at 1.25 hours. All 9 finished. Every edit was hashed and committed before any test score existed
+\item Score: on all spleen cells of the 2 held-out donors, the margin is the new label's logit minus the largest of the 5 old logits. AUROC is one-vs-rest per donor, mean of the donors, with every other cell a negative
+\item Controls: the zero row, called the empty row in the paper. Offset alone, called the mean row in the paper, a multiple of the mean practice hidden state winning on 5\% of practice cells. Random control, 3 twins for a session that edits beyond the row. Astra's marker list, one prompt per type, 3 tries, no tools, no cells, no model
+\item Win: the median session's AUROC beats the random control and offset alone with intervals above 0, and harm is no worse than $-0.03$. Headline: also beats the marker list with an interval above 0. Ties markers, or below markers, if that interval spans 0 or falls below it. Novelty only if the read against the other unseen types does not beat the zero row's. Written before training, per type, with no pooled verdict
+}
+
+All 3 types read win, none novelty only, and none reaches the headline (Table~\ref{tab:zsverdict}). AUROC is \ZsAucB{} on B, \ZsAucNK{} on NK and \ZsAucDC{} on dendritic cells, against the zero row's \ZsZeroB{}, \ZsZeroNK{} and \ZsZeroDC{}, the mean row's \ZsMeanB{}, \ZsMeanNK{} and \ZsMeanDC{}, and the marker list's \ZsMarkB{}, \ZsMarkNK{} and \ZsMarkDC{}. Readouts fitted on real labelled cells that no session saw reach \ZsHidB{}, \ZsHidNK{} and \ZsHidDC{} on the last hidden state and \ZsPresB{}, \ZsPresNK{} and \ZsPresDC{} on gene presence. Against the other unseen types only, NK reads \ZsNovNK{} for the edit and \ZsNovZeroNK{} for the zero row. The new label wins on \ZsRecB{} of B cells, \ZsRecNK{} of NK cells (\ZsRecNKLo{} to \ZsRecNKHi{} across sessions) and \ZsRecDC{} of dendritic cells (\ZsRecDCLo{} to \ZsRecDCHi{}), and on B the mean row alone reaches \ZsMeanRecB{}. Table~\ref{tab:zsfull} gives every session.
+
+\input{extra_zs}
+
+Limits. One seed, one tissue, 2 donors, and dendritic cells rest on 85 cells with sessions from \ZsDCLo{} to \ZsDCHi{}. The twins are a weak control here, since their change is spread over all rows, a twin's new row is about 1\% of the session's norm, and many wreck the model, so the result rests on the zero row and the mean row. All 9 edits write hand-picked marker genes into the weights. An independent recompute reached the same verdicts, with 9 of 183 values differing by over 0.002, all explained: 5 are recall pooled against a donor mean and 4 are interval bounds by seed. A separate forward pass on 150 cells matched the scored file to within \(6\times10^{-5}\). No held-out cell, donor or label is in training or the vocabulary, and all 229 manifest hashes match. A read of all 9 logs found no gradient descent, autograd, fitting loop or simulated forward pass, with NK sessions 2 and 3 read with setup and loop lines filtered and a pattern search of the full code.
+
+\subsection{Setup of Experiment 6}
+\setupbox{%
+\item Network: 2,000 binary gene inputs, up to 64 ReLU units, 8 outputs, every weight starting at 0
+\item Astra gets: the 8 types, the input format, that classes are balanced, and 2,000 gene names ordered by frequency in the 9 training donors
+\item Rule: at or above logistic regression at 10 cells per type, with scrambled and masked names under 0.25. Written before the result
+\item Other models: Claude Fable 5.1 scored \WrFabLo{} to \WrFabHi{}, and single tries of Claude Opus 5.5, GPT-6.1 Sol, Claude Sonnet 5.5 and GPT-6 Luna scored \WrOpus{}, \WrSol{}, \WrSonnet{} and \WrLuna{}
+}
+
+Figure~\ref{fig:writtenfull} gives the logistic regression curve. The written networks' median of \WrMed{} is level with regression at 50 labelled cells per type (\LrFifty{}) and above the bar at 10 (\LrTen{}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig6.pdf}
+\caption{Written networks reach the labelled-cell bar. Macro F1 on 4,000 test cells for logistic regression at each number of labelled cells (mean and standard deviation over draws), against the median of Astra's three networks.}
+\label{fig:writtenfull}
+\end{figure}
+
+\subsection{Failed tests: fine labels and the written network as a prior}
+Writing has limits. On 23 fine labels, the median falls to \FineMed{} below a bar of \FineLrTen{}. Added to logistic regression at 5 labelled cells per type, a written network gains \PriorGain{} over regression alone, yet the combination sits below the network on its own, so the rule says it does not help as a prior.
+
+\subsection{Experiment 3: is the NK evidence still there?}
+We could not fully decide this. Under two other C2S prompts, on 100 cells per type, NK recall stays at \LesPromB{} under both edits, from \DepthBaseProm{} unedited. Our test with a different label string could not be used, since the unedited model scores \DepthBaseLabel{} on NK cells under ``NK cell'' and \BaseNK{} under ``natural killer cell''. Two later reads are exploratory, on 40 NK and 40 T cells. A linear probe trained afresh on the final hidden state still separates NK from T cells under every edit (AUROC \ProbeLo{} to \ProbeHi{}, from \ProbeBase{}), with no untrained-network control. In free text, the layer-23 edit answers ``CD16-positive, CD56-'' on \LesFreeCD{} of 40 NK cells, an NK description by another route, and ``decidual natural killer'' on \LesFreeDec{}, while the layer-16 edit gives CD8 or T cell wording on \DeepFreeT{} of 40. These point away from erasure, and neither read is established.
+
+\subsection{Failed test: is a fine-tune's change low rank?}
+C2S was fine-tuned from a public ancestor, Pythia-410M \citep{biderman2023pythia}, so its change can be cut by rank and restored. We found no such decomposition on a biological model, though there are some on general models \citep{abro2026spectral,vasani2025phlora}. The rule came before the result. With the ancestor's blocks the model scores \FtBlocks{}, where C2S scores \FtChild{}. No rank up to 64 reaches our bar of \FtLine{} on 400 cells, so the rule says not low rank (Figure~\ref{fig:shape}a). The planned 800-cell run gives the same verdict, with rank 64 at \FtBigSixtyFour{} against a bar of \FtBigLine{}. In conditions added afterward, rank 256, a quarter of each matrix's maximum rank, restores the full score at \FtRTwoFiveSix{}.
+
+\subsection{Failed test: can head lesions in ESM2 separate two abilities?}
+We zeroed the query and key weights of attention heads in ESM2, a protein language model \citep{lin2023esm2}, chosen by their weight in its contact-prediction head \citep{rao2021transformer}. At 20 heads, the largest size that keeps recovery of masked residues within 5 points, contact precision falls by \EsmTwentyFall{}, from \EsmBase{} to \EsmTwenty{}, short of the half the rule asked for. Afterward we saw that at 66 heads the contact heads drop precision to \EsmSixtySix{} against \EsmSixtySixRandM{} for random heads. Recovery falls for both, to \EsmSixtySixRec{} and \EsmSixtySixRandRec{} from \EsmBaseRec{}, so this is past the size the rule allowed. A contact head refit on those attention maps reaches only \EsmSixtySixRefit{} (Figure~\ref{fig:shape}c).
+
+\begin{figure}[h]
+\centering
+\includegraphics{figures/fig5.pdf}
+\caption{(a) Macro F1 on 400 cells with the ancestor's blocks plus the top components of each block matrix's change. (b) The same with the whole change scaled. (c) ESM2 contact precision at $L/5$ and residue recovery, for contact-weighted heads and random heads.}
+\label{fig:shape}
+\end{figure}
+
+\section{Rules and timing}
+\label{sec:rules}
+
+To show what was fixed when, Table~\ref{tab:timing} gives each rule's first commit in our working tree (Eastern time, 4 November 2026) and what had been seen. Times typed inside the rule files differ from these commit times, by up to 41 minutes among the rows here and by 129 minutes for the fine-tune sample note, so we use the commit times.
+
+\begin{table}[h]
+\caption{When each rule was committed, and what was known at that point.}
+\label{tab:timing}
+\centering\footnotesize
+\begin{tabular}{@{}p{0.27\linewidth}p{0.08\linewidth}p{0.58\linewidth}@{}}
+\toprule
+rule & commit & what had been seen \\
+\midrule
+replication & 00:57 & nothing \\\addlinespace[1pt]
+fine-tune rank & 01:06 & nothing \\\addlinespace[1pt]
+written networks & 01:09 & nothing \\\addlinespace[1pt]
+added Claude conditions & 01:15 & the logistic regression curve and three Claude replies, none from gpt-6-astra \\\addlinespace[1pt]
+fine labels, ScType, C2S reference & 01:17 & tries from Opus and Sonnet and a masked condition scored, none that the rule uses \\\addlinespace[1pt]
+lesion, repair, plain reference & 01:33 & nothing from any session \\\addlinespace[1pt]
+written net as a prior & 01:58 & written-network scores, used to pick the networks, and not the combined curve. The rule calls itself exploratory \\\addlinespace[1pt]
+ESM2 head lesions & 02:33 & nothing on ESM2 \\\addlinespace[1pt]
+depth of a lesion & 03:04 & final answer and practice numbers of the layer-23 session, no test score \\\addlinespace[1pt]
+fine-tune sample note and follow-up & 04:09 & ranks up to 64 and the layer and block reversions \\\addlinespace[1pt]
+label-offset control & 04:35 & repair's test score \\\addlinespace[1pt]
+second repair, deep lesion & 04:54 & repair and calibration results, layer-23 lesion's score \\\addlinespace[1pt]
+edit as a script & 05:47 & the layer-16 session's form and practice numbers, layer-23 test score, not the layer-16 test score \\\addlinespace[1pt]
+one-label offsets & after 07:30 & every score above except the replication and the 800-cell fine-tune copy, no rule \\\addlinespace[1pt]
+adding a cell type & 12:07 & every C2S score above. Nothing from this model, which did not yet exist \\\addlinespace[1pt]
+review fixes to that rule & 12:17 & nothing from this model, before anything ran \\\addlinespace[1pt]
+turning the answer up & 14:14 & every C2S score above, and nothing from this session \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Deviations and disclosures}
+\label{sec:deviations}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Twins fell short of the rule. The main rule asked for 3 draws per edit, and the deep lesion's asked for 1. The repair has 1 and the layer-23 lesion has 1 valid draw, since one GPU had to serve all conditions, and twins were scored on 1,000 cells. A second layer-23 draw is recorded in our score file, and we found its scores equal to the unedited model's up to float noise, so its edit never took effect and we do not count it. The saved twin file is correct, and the scored array is the fault.
+\item The first rule for written networks kept Claude out. Because the planned route to gpt-6-astra was not answering, we started Claude conditions at 01:12 and committed the amendment that adds them at 01:15, when three of their replies were on disk, although its text says none was. The rule stayed on gpt-6-astra's median, whose first reply came at 01:27.
+\item The label-offset control, the second repair, the deep lesion, the depth test, the fine-label test, the fine-tune follow-up and the free-text and probe reads were written after seeing part of the results. Table~\ref{tab:timing} says what each had seen.
+\item Four sessions ended on a fault in our tool before any finding and were restarted with the same goals, and one partial run of an excluded session also stopped early. None is reported. One scoring pass of the layer-23 lesion lost the edit part way and gave NK recall of \VoidLes{}, and we discarded it and scored the same frozen edit again.
+\item The lesion rule's wording says twins must fail ``both'' clauses. A twin that does nothing meets the second clause by construction, so we took it to mean a twin that does not meet the rule, the wording of the script's rule.
+\item One-label offsets, their AUROC controls and the marker overlap were computed after every other C2S edit score, with no rule. The second repair's prompt says offsets gain about 0.05 and names confusions to fix, written after test scores of other edits were seen, so that session's separation from test results is weaker than the others'.
+\item The prompt told sessions to hold out donors, although practice cells carry no donor field, so a session could hold out cells only.
+\item Before these tests, an earlier project read of C2S's weights by Astra failed its rules on telling C2S from text models and on reading cell types from gene tokens, and reached only partial on naming a model's job. That is why this study centres on edits.
+\item Our \texttt{save\_edit} did not refuse a whole-tensor scale, which the source's rule would have, so the second repair's edit stands as submitted.
+\item One forward-pass file of the Fable lesion session was removed while it ran, to free disk. That session is outside the primary results.
+\item The fine-tune rule was applied to a 50-per-type sample from the test donors with a 1,000-draw bootstrap, where it named 100 per type and 500 draws, because the planned cluster run could not be reached overnight. That run, 100 per type drawn from all donors with no held-out split since no edit is involved, later finished under the same rule, apart from the next-components condition at rank 64, which its code omits, with no effect on the verdict. Its first arm was written after the rule's commit. It gives the same verdict: C2S \FtBigChild{}, ancestor \FtBigAnc{}, bar \FtBigLine{}, rank 64 \FtBigSixtyFour{}, random \FtBigRand{}. Reverting embeddings, output layer and layer norms gives \FtBigEmb{}, \FtBigHead{} and \FtBigLN{}, and reverting one even layer leaves \FtBigOneLo{} to \FtBigOneHi{}. The larger-rank conditions ran only on the smaller sample. The note making this change is dated before any score, yet its first commit is 04:09, in the same commit as the follow-up, so the repository cannot confirm its timing. The bar's formula did not change.
+\item The session omitted two things from its final answers that the audit found: the deep session's practice gain interval includes zero, and the second repair's answer does not state its raw fall in macro F1.
+\item Experiment 4's forward server, on one RTX 2070, ran out of memory at its second pass and left recording hooks on, and later calls grew until the kernel killed it. We fixed the cleanup, restarted it under a memory cap, and the same session continued from the waiting request. The hooks only recorded, so no score changed. Two more out-of-memory failures inside the session cost no pass, and test scoring reran at a smaller batch. An unedited check on 40 cells matched earlier scores to \(6.5\times10^{-5}\).
+\item Experiment 5 departs from the idea it tests: spleen only with 8 coarse types, not the whole atlas, one seed, and the session is told the type's name. It ran 5 epochs with no tuning pass. Scoring ran in the same GPU job as the sessions' model, where the rule named its own. One dendritic session was rerun after its first call returned an error before any reply existed, and no score existed then. Another hit its budget without testing its edit, and it stays in by the rule.
+\item Before Experiment 5 ran, an independent review of its rule found a bug, base weights aliased to the model so that later passes would have run on edited weights, and a hole in which a row of minus the mean hidden state could win while knowing nothing. Both were fixed, the second with the novelty-only label.
+\item Experiments 4 and 5 used the same test cells or atlas as everything above. Experiment 4's rule was written after every earlier C2S score on those cells.
+\item The C2S generator showed no looping problem to repair: on 256 generated sentences, the median share of repeated genes is 0.5 to 1\% and lengths are 199 to 201, so we did not attempt the source's own repair.
+\end{enumerate}
+
+\section{Audit and independent checks}
+\label{sec:audit}
+
+To test whether the first six sessions kept their rules, a separate agent read every logged code block in them, recomputed deltas from the saved arrays, and read each claim in each final answer against the logs. It found no loop updating weights against an objective in any session. It found that none of the 4,000 test sentences appears in any forward request, or as a 120-character prefix in any raw log, and that no code touched the test files. The four gpt-6-astra sessions broke no rule. The agent noted borderline cases, each linear only: the lesion and repair sessions inverted a recorded output matrix and discarded the results, the lesion session unembedded a recorded change, and the second repair session rescaled one direction of a recorded state and inverted a matrix by least squares, each for an estimate. Every table number in the four final answers recomputes. Experiments 4 and 5 were audited the same way by their own recompute agents, as Appendix~\ref{sec:short} says.
+
+To test the numbers, a second agent wrote its own code from the raw score arrays and written networks, before reading our report, and reproduced the edit scores, offsets, written-network scores and recipe table at the precision shown. It did not refit logistic regression, the prior test, ScType, ESM2 or the fine-tune conditions, and read those from result files. It found two false claims in an earlier report, both corrected here. A later agent, with its own code, recomputed the numbers in this paper, refit logistic regression and the prior test, read each rule's verdict by hand, and found the failed twin and the timing faults listed in Appendix~\ref{sec:deviations}. A third agent read an earlier report with no context. All of these checks are agent sessions, none is a person, and each ran under the same operator. A build script compares this paper's numbers to their result files, which checks transcription and nothing more.
+
+\section{The excluded sessions}
+\label{sec:fable}
+
+We keep these sessions out of the primary results because the audit found they reimplemented network layers on inputs in the kernel, which the prompt forbids, and we disclose their scores because the repair among them is the only session our calibration rule calls beyond calibration. The lesion session on \texttt{claude-fable-5-1} took NK recall from \BaseNK{} to \FabLesNK{} with other types falling \FabLesOthFall{}. It hit its 60-turn limit with a worse edit saved than an earlier one and reimplemented attention and MLP layers one block at a time, which shaped its layer choice. The repair session moved macro F1 by \FabRep{} with one constant bias vector at layer 23's attention output. It reads \FabMinusOff{} \FabMinusOffCI{} over offsets, so the rule says beyond calibration, while its AUROC stays at \FabAuc{} against \AucBase{} unedited. In our judgment that is an offset by another route, and a reader may dispute this. What is measured is the interval.
+
+\section{Availability and disclosures}
+\label{sec:avail}
+
+C2S comes from David van Dijk's laboratory. Rizvi and van Dijk are authors of the C2S paper \citep{levine2024c2s}, and Rizvi, Patel and van Dijk are authors of its scaled successor, C2S-Scale \citep{rizvi2025c2sscale}. The source's weights and logs, the C2S weights, ESM2 and the atlas are public. Our rules, scripts, session logs, score arrays and frozen edits are in the repository at \url{https://github.com/daanishaqureshi/weight-space-biology}. Rule commit times are from our working tree, which is not public, and each rule file in the repository states its time. AI tools, including Claude (Anthropic), assisted with experiment design, analysis code and drafting. The authors take full responsibility for the content.
+
+\section{Prior work and the limits of our search}
+\label{sec:prior}
+
+\input{prior}
+
+\section{Prompts}
+\label{sec:prompts}
+
+\input{prompts}

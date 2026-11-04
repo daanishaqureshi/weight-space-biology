@@ -1,0 +1,60 @@
+{
+ "base": {
+  "probe_auc_nk_vs_t": 0.9975,
+  "free_text_on_nk_cells": [
+   [
+    "natural killer cell.",
+    32
+   ],
+   [
+    "CD8-positive, alpha-beta",
+    3
+   ],
+   [
+    "decidual natural killer ce",
+    1
+   ],
+   [
+    "CD16-positive, CD56-",
+    1
+   ],
+   [
+    "gamma-delta T cell.",
+    1
+   ],
+   [
+    "T cell.",
+    1
+   ]
+  ]
+ },
+ "edited": {
+  "probe_auc_nk_vs_t": 0.981875,
+  "free_text_on_nk_cells": [
+   [
+    "effector memory CD8-positi",
+    20
+   ],
+   [
+    "T cell.",
+    7
+   ],
+   [
+    "naive thymus-derived CD8-",
+    4
+   ],
+   [
+    "CD8-positive, alpha-beta",
+    4
+   ],
+   [
+    "central memory CD8-positiv",
+    2
+   ],
+   [
+    "effector CD8-positive, alp",
+    1
+   ]
+  ]
+ }
+}

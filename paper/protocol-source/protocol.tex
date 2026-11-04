@@ -1,0 +1,23 @@
+\input{preamble}
+\begin{document}
+\thispagestyle{plain}
+{\raggedright\LARGE\bfseries Can LLMs Program the Weights of Biological Models? Full Protocol\par}\vspace{6pt}
+{\small Daanish Qureshi, Aakash Patel, Syed Asad Rizvi and David van Dijk, Yale University.\par}\vspace{6pt}
+
+This document holds what the short paper leaves out: the full methods, the session prompts, when each rule was written, every deviation, the audit, the failed tests in full and the limits of our literature search. Every number comes from the same result files as the paper's. ``The source'' means Takehi et al.\ \citep{takehi2026weightspace}.
+
+The experiment numbers follow the paper's order and the repository's folders. Experiment 1 is the replication, 2 what carries the NK answer, 3 turning it down (the rule's words are lesion and deep lesion, and the script), 4 turning it up, 5 adding a cell type and 6 writing a network from scratch. The tests the paper leaves out, called failed tests in the repository, are the repair, the second repair, fine labels, the written network as a prior, the fine-tune test, ESM2 head lesions and the excluded sessions. Appendix~\ref{sec:short} gives each in full. The paper gives the label offsets, which it calls label constants, only briefly, so their full record is here.
+
+\appendix
+\setcounter{secnumdepth}{2}
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\@nameuse{secprefix@#1}\csname the#1\endcsname\quad}
+\def\secprefix@section{Appendix }
+\def\secprefix@subsection{}
+\makeatother
+\input{supplement}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
