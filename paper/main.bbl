@@ -1,4 +1,4 @@
-\begin{thebibliography}{18}
+\begin{thebibliography}{20}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -51,8 +51,8 @@ Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy 
 
 \bibitem[Toledo(2026)]{toledo2026issue}
 Carlos Toledo.
-\newblock Issue 4 on the lm\_understand-logs repository: rerun of the unedited {Qwen3.5-0.8B} on {MATH-500}, with linked report.
-\newblock \url{https://github.com/RikiyaT/lm_understand-logs/issues/4}, report at \url{https://carlostoledo.co/reports/weight-space-programming.html}, November 2026.
+\newblock Independent re-run of the {MATH-500} baseline under {Qwen}'s recommended settings: the untouched model scores 44--52\%.
+\newblock Issue 4 on the lm\_understand-logs repository, \url{https://github.com/RikiyaT/lm_understand-logs/issues/4}, report at \url{https://carlostoledo.co/reports/weight-space-programming.html}, November 2026.
 \newblock Public issue, not reviewed.
 
 \bibitem[Ianevski et~al.(2022)Ianevski, Giri, and Aittokallio]{ianevski2022sctype}
@@ -68,10 +68,10 @@ Aris Karatzikos, Aggeliki Vasilopoulou, Candace S.~Y. Chan, Ioannis Mouratidis, 
 \newblock \doi{10.64898/2026.07.07.736795}.
 
 \bibitem[Katki et~al.(2025)Katki, Choi, Otra, Flint, and Zhu]{katki2025where}
-Katki, Choi, Otra, Flint, and Zhu.
+Armaity Katki, Nathan Choi, Son Otra, George Flint, and Kevin Zhu.
 \newblock Where to edit? : Complementary protein property control from weight and activation spaces.
-\newblock BioSafe GenAI workshop at NeurIPS 2025, poster, \url{https://neurips.cc/virtual/2025/131289}, 2025.
-\newblock Full text not reached, author list from the listing.
+\newblock Biosecurity Safeguards for Generative AI workshop at NeurIPS 2025, poster, \url{https://neurips.cc/virtual/2025/131289}, 2025.
+\newblock Full text not reached.
 
 \bibitem[Nusrat and Nusrat(2026)]{nusrat2026clinical}
 Humza Nusrat and Omar Nusrat.
@@ -90,8 +90,19 @@ Andy Arditi, Oscar Obeso, Aaquib Syed, Daniel Paleka, Nina Panickssery, Wes Gurn
 \newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024.
 \newblock \doi{10.52202/079017-4322}.
 
-\bibitem[Rizvi et~al.(2025)Rizvi, Levine, Patel, Zhang, Wang, Perry, Constante, He, Zhang, Tang, Lyu, Darji, Li, Sun, Jeong, Zhao, Kwan, Braun, Hafler, Chung, Dhodapkar, Perozzi, Ishizuka, Azizi, and van Dijk]{rizvi2025c2sscale}
-Syed~Asad Rizvi, Daniel Levine, Aakash Patel, Shiyang Zhang, Eric Wang, Curtis~Jamison Perry, Nicole~Mayerli Constante, Sizhuang He, David Zhang, Cerise Tang, Zhuoyang Lyu, Rayyan Darji, Chang Li, Emily Sun, David Jeong, Lawrence Zhao, Jennifer Kwan, David Braun, Brian Hafler, Hattie Chung, Rahul~M. Dhodapkar, Bryan Perozzi, Jeffrey Ishizuka, Shekoofeh Azizi, and David van Dijk.
+\bibitem[Hou and Ji(2024)]{hou2024gptcelltype}
+Wenpin Hou and Zhicheng Ji.
+\newblock Assessing {GPT-4} for cell type annotation in single-cell {RNA-seq} analysis.
+\newblock \emph{Nature Methods}, 21\penalty0 (8):\penalty0 1462--1465, 2024.
+\newblock \doi{10.1038/s41592-024-02235-4}.
+
+\bibitem[Capstick et~al.(2025)Capstick, Krishnan, and Barnaghi]{capstick2025autoelicit}
+Alexander Capstick, Rahul Krishnan, and Payam Barnaghi.
+\newblock {AutoElicit}: Using large language models for expert prior elicitation in predictive modelling.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine Learning}, volume 267 of \emph{Proceedings of Machine Learning Research}, pages 6746--6777, 2025.
+
+\bibitem[Rizvi et~al.(2025)Rizvi, Levine, Patel, Zhang, Wang, Perry, Vrkic, Constante, Fu, He, Zhang, Tang, Lyu, Darji, Li, Sun, Jeong, Zhao, Kwan, Braun, Hafler, Chung, Dhodapkar, Jaeger, Perozzi, Ishizuka, Azizi, and van Dijk]{rizvi2025c2sscale}
+Syed~Asad Rizvi, Daniel Levine, Aakash Patel, Shiyang Zhang, Eric Wang, Curtis~Jamison Perry, Ivan Vrkic, Nicole~Mayerli Constante, Zirui Fu, Sizhuang He, David Zhang, Cerise Tang, Zhuoyang Lyu, Rayyan Darji, Chang Li, Emily Sun, David Jeong, Lawrence Zhao, Jennifer Kwan, David Braun, Brian Hafler, Hattie Chung, Rahul~M. Dhodapkar, Paul Jaeger, Bryan Perozzi, Jeffrey Ishizuka, Shekoofeh Azizi, and David van Dijk.
 \newblock Scaling large language models for next-generation single-cell analysis.
 \newblock \emph{bioRxiv}, 2025.
 \newblock \doi{10.1101/2025.04.14.648850}.

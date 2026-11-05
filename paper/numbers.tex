@@ -97,6 +97,7 @@
 \newcommand{\NoteNeuRev}{0.920}
 \newcommand{\NoteRerouteHalf}{0.080}
 \newcommand{\NoteRerouteOne}{0.000}
+\newcommand{\NoteFinal}{0.000}
 \newcommand{\NoteBias}{0.840}
 \newcommand{\NoteScalars}{131{,}104}
 \newcommand{\UpBaseS}{3.9\%}
@@ -125,6 +126,7 @@
 \newcommand{\UpTwinBaseAuc}{0.995}
 \newcommand{\UpValSixFour}{62.5\%}
 \newcommand{\UpValNineSix}{70.8\%}
+\newcommand{\UpValOneTwoEight}{100\%}
 \newcommand{\UpCos}{0.12}
 \newcommand{\UpDiscBase}{13.5\%}
 \newcommand{\UpDiscFwd}{100\%}
@@ -144,6 +146,7 @@
 \newcommand{\ZsMarkB}{0.999}
 \newcommand{\ZsHidB}{1.000}
 \newcommand{\ZsHarmB}{\ensuremath{-}0.015}
+\newcommand{\ZsHarmWorst}{\ensuremath{-}0.019}
 \newcommand{\ZsRecB}{0.997}
 \newcommand{\ZsRecBLo}{0.996}
 \newcommand{\ZsRecBHi}{0.998}
@@ -181,3 +184,15 @@
 \newcommand{\ZsNovZeroNK}{0.001}
 \newcommand{\ZsNovNK}{1.000}
 \newcommand{\ZsMeanRecB}{0.994}
+% offset_lesion.json auroc_measures.astra_lesion.margin_nk
+\newcommand{\AucNKLesMargin}{0.845}
+% offset_lesion.json donor_types_test.D503[4] (NK)
+\newcommand{\NKDonorD}{406}
+% offset_lesion.json donor.*.*.edit, max over both edits and 3 donors
+\newcommand{\DonorMaxNK}{0.039}
+% roast-rec/edit_sizes.json, max of the 4 small sessions, rounded up
+\newcommand{\ZsEditSmallMax}{0.3\%}
+% roast-rec/edit_sizes.json, min of the 5 large sessions
+\newcommand{\ZsEditBigLo}{48.7\%}
+% roast-rec/edit_sizes.json, max of the 5 large sessions
+\newcommand{\ZsEditBigHi}{58.0\%}
