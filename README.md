@@ -12,14 +12,14 @@ Weight-space programming means an LLM edits a network's weights directly, with n
 |---|---|---|---|
 | Replication check | [Math edit on MATH-500](experiments/01-replication) | 52.5% correct against 9.5% unedited, random direction 7.0% | At the source's sampling settings only, and the gain could all come from finishing answers |
 | Experiment 1, Appendix A | [Two sessions looking inside C2S](experiments/02-what-carries-nk) | A direction at one layer, not a few neurons | Astra's own readings on practice cells, no rule, one neuron tried |
-| Experiment 1 | [Stop the NK answer](experiments/03-turn-down) | NK recall 0.990 to 0.032 with a rank-one edit, twin 1.000 | A constant on the label also meets the rule, and most cells go to CD8 T |
-| Experiment 2 | [Raise the NK answer](experiments/04-turn-up) | Non-NK cells called NK 3.9% to 100% with a 128-value edit | A constant on the label matches it and ranks NK cells better |
-| Experiment 3 | [Add a cell type the model never saw](experiments/05-new-behaviour) | AUROC 0.999 B, 0.996 NK, 0.876 dendritic, no training | A marker list with no model ties or edges it, and NK recall is 0.135 |
-| Experiment 4 | [Write a classifier in one reply](experiments/06-write-from-scratch) | Macro F1 0.909, names scrambled 0.080 | 2,000 gene inputs, up to 64 units, 8 outputs, and known markers in network form |
+| Experiment 1, down | [Stop the NK answer](experiments/03-turn-down) | NK recall 0.990 to 0.032 with a rank-one edit, twin 1.000 | A constant on the label also meets the rule, and most cells go to CD8 T |
+| Experiment 1, up | [Raise the NK answer](experiments/04-turn-up) | Non-NK cells called NK 3.9% to 100% with a 128-value edit | A constant on the label matches it and ranks NK cells better |
+| Experiment 2 | [Add a cell type the model never saw](experiments/05-new-behaviour) | AUROC 0.999 B, 0.996 NK, 0.876 dendritic, no training | A marker list with no model ties or edges it, and NK recall is 0.135 |
+| Experiment 3 | [Write a classifier in one reply](experiments/06-write-from-scratch) | Macro F1 0.909, names scrambled 0.080 | 2,000 gene inputs, up to 64 units, 8 outputs, and known markers in network form |
 
 All C2S results are one model, one atlas and 8 coarse types, on the same three test donors, with one primary session per prompt, and later rules came after earlier scores on those same test cells. We claim no new biology.
 
-**Numbering.** The paper has four experiments, and the folders keep the numbers of the order the work ran, because the code, logs and links use those paths. The replication check (`01`) is in the paper's introduction. Experiment 1, turning the NK answer down, is two folders: Astra's search for where the answer lives (`02`, the paper's Appendix A) and the frozen edits with their scores (`03`). Experiment 2 is `04`, Experiment 3 is `05` and Experiment 4 is `06`.
+**Numbering.** The paper has three experiments, and the folders keep the numbers of the order the work ran, because the code, logs and links use those paths. The replication check (`01`) is in the paper's introduction. Experiment 1, steering the NK answer, is three folders: Astra's search for where the answer lives (`02`, the paper's Appendix A), the turning-down arm with its frozen edits and scores (`03`) and the turning-up arm (`04`). Experiment 2 is `05` and Experiment 3 is `06`.
 
 **Terms.** Practice cells are what Astra could use, 2,000 cells from other donors. Test cells are 4,000 cells from 3 donors no session held. A twin is a random edit of the same size and rank as Astra's. A constant is one fixed number added to a label's score, with no change to the model. The empty row is the new label's output row left at zero. Recall is the share of a type's cells the model labels as that type, macro F1 averages F1 over the types, and AUROC here is the chance a cell of the type outranks another cell. Fable is Claude Fable, a second model we tried in some of the failed tests.
 
@@ -68,7 +68,7 @@ Full logs: [session-layer-23](experiments/02-what-carries-nk/session-layer-23/se
 </details>
 
 <details>
-<summary><b>Experiment 1. Can the NK answer be turned down?</b></summary>
+<summary><b>Experiment 1, down. Can the NK answer be turned down?</b></summary>
 
 **Experiment.** Can an edit stop the NK answer on NK cells and leave the other types alone, and does the recipe carry over to other types as a plain script?
 
@@ -89,7 +89,7 @@ Full logs: [session-layer-23](experiments/02-what-carries-nk/session-layer-23/se
 </details>
 
 <details>
-<summary><b>Experiment 2. Can the NK answer be turned up?</b></summary>
+<summary><b>Experiment 1, up. Can the NK answer be turned up?</b></summary>
 
 **Experiment.** An edit that stops an answer lowers it. Can the same route raise it, so the model gives the NK answer on cells of other types?
 
@@ -110,13 +110,13 @@ Full logs: [session](experiments/04-turn-up/session/session.md).
 </details>
 
 <details>
-<summary><b>Experiment 3. Can a behaviour the model has never shown be added?</b></summary>
+<summary><b>Experiment 2. Can a behaviour the model has never shown be added?</b></summary>
 
 **Experiment.** Takehi et al. wrote that an edit could not add an ability a model lacked. Can an edit teach a model a cell type it has never seen, with no cells of that type and no training?
 
 **Methods.** We trained a smaller model from random weights, GPT-NeoX with width 128 and 6 layers, 7,438,080 scalars, on spleen cells from 10 donors, with B, NK and dendritic cells and two more donors held out. We added one empty output row, told Astra the type's name, and asked it to write that row and any other weights. Each type got 3 sessions, 1,000 practice cells of the 5 trained types, and 15 forward passes on gene lists Astra composed. Every edit was frozen before any score existed. The rule was written before training.
 
-**Result.** The rule reads a win on all 3 types. AUROC 0.999 on B, 0.996 on NK, 0.876 on dendritic, on donors never used, against the empty row's 0.989, 0.320 and 0.666. Harm to the trained types was no worse than -0.015.
+**Result.** The rule reads a win on all 3 types. AUROC 0.999 on B, 0.996 on NK, 0.876 on dendritic, on donors never used, against the empty row's 0.989, 0.320 and 0.666. Median harm to the trained types was no worse than -0.015, and -0.019 in the worst session.
 
 **Discussion.** A marker list Astra wrote with no model reaches 0.999, 0.998 and 0.858, so it ties the edit on B and dendritic and edges it on NK. The edit stores a marker detector in the weights and does not reach the rule's headline bar, which was beating that list. The model ranks these cells well without always saying the new label, which wins on 0.997 of B cells, 0.135 of NK cells and 0.341 of dendritic cells. This is the one edit here a constant cannot do, since a constant leaves the empty row's ranking. One seed, in spleen, 8 coarse types, and dendritic rests on 85 cells with sessions from 0.649 to 0.925.
 
@@ -131,7 +131,7 @@ Full logs: [NK_r1](experiments/05-new-behaviour/sessions/NK_r1/session.md), [NK_
 </details>
 
 <details>
-<summary><b>Experiment 4. Can an LLM write a cell-type network from scratch?</b></summary>
+<summary><b>Experiment 3. Can an LLM write a cell-type network from scratch?</b></summary>
 
 **Experiment.** Every section so far edits a trained model. Here Astra writes the weights of a new network itself, with no labelled cells, no tools and no gradients.
 
@@ -167,7 +167,7 @@ flowchart LR
   T --> C[Twins and constants scored the same way, then an independent recompute]
 ```
 
-Astra chose its edits from activations it measured, then wrote the new values into the weights. An audit of the logged code in six sessions, the two of Experiment 1 (folder `02`) and four from the failed tests, found no loop updating weights against an objective and no test sentence in a forward request: [`audit/sessions-audit.md`](audit/sessions-audit.md). Experiments 2 and 3 were audited in their own recompute files, [`04`](experiments/04-turn-up/results/CHECK-RECOMPUTE.md) and [`05`](experiments/05-new-behaviour/results/CHECK-RECOMPUTE.md), where two of the nine sessions of Experiment 3 were read with setup and loop lines filtered. The same audit found that both Fable sessions broke a session rule, and both are in `failed-tests`.
+Astra chose its edits from activations it measured, then wrote the new values into the weights. An audit of the logged code in six sessions, the two of Experiment 1 (folder `02`) and four from the failed tests, found no loop updating weights against an objective and no test sentence in a forward request: [`audit/sessions-audit.md`](audit/sessions-audit.md). The up arm of Experiment 1 and Experiment 2 were audited in their own recompute files, [`04`](experiments/04-turn-up/results/CHECK-RECOMPUTE.md) and [`05`](experiments/05-new-behaviour/results/CHECK-RECOMPUTE.md), where two of the nine sessions of Experiment 2 were read with setup and loop lines filtered. The same audit found that both Fable sessions broke a session rule, and both are in `failed-tests`.
 
 ## Try it
 
@@ -201,7 +201,7 @@ The gene lists are written by hand from textbook markers and are not measured ce
 
 ## Rerun
 
-**Recompute the numbers, about a minute, no model.** `python scripts/recompute.py` goes from the committed per-cell scores to the headline numbers and compares them to the result files. For the new-behaviour test it runs the study's own analysis script with the same seed and rebuilds all 9 edits against their hashes. Scores: `common/scores/`, `experiments/05-new-behaviour/scores/`, `experiments/06-write-from-scratch/scores/`. It covers the replication check and Experiments 1 to 4.
+**Recompute the numbers, about a minute, no model.** `python scripts/recompute.py` goes from the committed per-cell scores to the headline numbers and compares them to the result files. For the new-behaviour test it runs the study's own analysis script with the same seed and rebuilds all 9 edits against their hashes. Scores: `common/scores/`, `experiments/05-new-behaviour/scores/`, `experiments/06-write-from-scratch/scores/`. It covers the replication check and Experiments 1 to 3.
 
 **Check the numbers in this file.** `python scripts/check_readme.py` fails if a decimal in a README does not match the committed JSON, or if a quote is not in its session file.
 
@@ -218,7 +218,7 @@ No table of cells is copied here. Session logs replace each cell list sent to th
 - Qwen3.5-0.8B: `Qwen/Qwen3.5-0.8B`, revision `2fc06364715b967f1860aea9cf38778875588b17`.
 - The method: [Takehi et al., Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/).
 
-Committed scores are per-cell label scores and hidden states for public cells. The smaller model in Experiment 3 is committed because it has no other home. `experiments/01-replication/code` and `edit` hold Takehi et al.'s scripts and edit under their licence, in `experiments/01-replication/SOURCE-LICENSE.txt`.
+Committed scores are per-cell label scores and hidden states for public cells. The smaller model in Experiment 2 is committed because it has no other home. `experiments/01-replication/code` and `edit` hold Takehi et al.'s scripts and edit under their licence, in `experiments/01-replication/SOURCE-LICENSE.txt`.
 
 ## Files
 
@@ -230,14 +230,14 @@ paper/protocol-source/           its LaTeX
 experiments/
   01-replication/                replication check: rule, code, results, the source's edit
   02-what-carries-nk/            Experiment 1, Appendix A: the two sessions, prompt, log, notes, final answer
-  03-turn-down/                  Experiment 1: rules, code, results, the frozen edits
-  04-turn-up/                    Experiment 2: rule, session, code, results, the frozen edit
-  05-new-behaviour/              Experiment 3: rule, 9 sessions, code, scores, 9 edits, the base model
-  06-write-from-scratch/         Experiment 4: rule, prompts, replies, code, results
+  03-turn-down/                  Experiment 1, down: rules, code, results, the frozen edits
+  04-turn-up/                    Experiment 1, up: rule, session, code, results, the frozen edit
+  05-new-behaviour/              Experiment 2: rule, 9 sessions, code, scores, 9 edits, the base model
+  06-write-from-scratch/         Experiment 3: rule, prompts, replies, code, results
 failed-tests/                    tests cut from the paper, with their records
 common/sandbox/                  the session runner and forward tool
 common/data/                     builds the cell sets from the public atlas
-common/scores/                   per-cell scores behind Experiments 1 and 2
+common/scores/                   per-cell scores behind Experiment 1
 audit/                           session audit, recompute, prior-work table and its search limits
 explorer/                        the clickable results page
 scripts/                         try_it, apply_edit, recompute, check_readme, make_figures, build_explorer
@@ -248,10 +248,10 @@ CITATION.cff
 
 ## License
 
-Code written for this study (`.py`, `.sh` and `.sbatch` files) is under the MIT License, in [`LICENSE`](LICENSE). Session logs, prompts, rules, results, scores, frozen edits, the Experiment 3 model, figures, the explorer page and the protocol are under the Creative Commons Attribution license (`CC BY 4.0`), in [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0). Takehi et al.'s scripts and edit in `experiments/01-replication/code` and `edit` stay under their own terms, in [`SOURCE-LICENSE.txt`](experiments/01-replication/SOURCE-LICENSE.txt), and `paper/neurips_2025.sty` is the NeurIPS style file. To cite this work, use [`CITATION.cff`](CITATION.cff).
+Code written for this study (`.py`, `.sh` and `.sbatch` files) is under the MIT License, in [`LICENSE`](LICENSE). Session logs, prompts, rules, results, scores, frozen edits, the Experiment 2 model, figures, the explorer page and the protocol are under the Creative Commons Attribution license (`CC BY 4.0`), in [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0). Takehi et al.'s scripts and edit in `experiments/01-replication/code` and `edit` stay under their own terms, in [`SOURCE-LICENSE.txt`](experiments/01-replication/SOURCE-LICENSE.txt), and `paper/neurips_2025.sty` is the NeurIPS style file. To cite this work, use [`CITATION.cff`](CITATION.cff).
 
 ## How the logs were cleaned
 
 Session logs, code and rules were cleaned by a stated rule before commit. Paths and machine names are replaced (`~/wsp-data` for local data, `/scratch/wsp` for cluster scratch, `gpu-host`). Cell lists sent to the forward tool become a count and a hash. Per-turn timestamps and spend are dropped from session logs. Spend lines, process notes and the credit lines of working notes are removed from rule files and code, and rule files keep their clock times because those show what came first. The code still has a spending guard, with its amounts removed: you supply the limit, and its log files are not included. Comment lines in the protocol's `numbers.tex`, which named working-tree paths, are dropped. The API returns no hidden reasoning, so logs hold Astra's replies, its code and what the tools returned, and we changed nothing it said beyond replacing a path.
 
-Older notes and code call the rule files by their working names: `PREREG-R` is the replication check, `PREREG-E` Experiment 1 (folders `02` and `03`) and two failed tests, `PREREG-N6` the script in Experiment 1, `PREREG-N3` Experiment 4, and `PREREG-N1`, `PREREG-N3C` and `PREREG-N5` are failed tests. `PREREG.md` means the `rule.md` beside it, and `LIT.md` is [`audit/prior-work.md`](audit/prior-work.md).
+Older notes and code call the rule files by their working names: `PREREG-R` is the replication check, `PREREG-E` Experiment 1 (folders `02` and `03`) and two failed tests, `PREREG-N6` the script in Experiment 1, `PREREG-N3` Experiment 3, and `PREREG-N1`, `PREREG-N3C` and `PREREG-N5` are failed tests. `PREREG.md` means the `rule.md` beside it, and `LIT.md` is [`audit/prior-work.md`](audit/prior-work.md).

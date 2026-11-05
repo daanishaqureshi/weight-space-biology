@@ -1,6 +1,6 @@
 # Can a behaviour the model has never shown be added?
 
-In the paper: Experiment 3, Adding a Cell Type the Model Never Saw.
+In the paper: Experiment 2, Adding a Cell Type the Model Never Saw.
 
 Limit: A marker list with no model ties or edges it, and NK recall is 0.135.
 
@@ -14,7 +14,7 @@ We trained a smaller model from random weights, GPT-NeoX with width 128 and 6 la
 
 ## Result
 
-The rule reads a win on all 3 types. AUROC 0.999 on B, 0.996 on NK, 0.876 on dendritic, on donors never used, against the empty row's 0.989, 0.320 and 0.666. Harm to the trained types was no worse than -0.015.
+The rule reads a win on all 3 types. AUROC 0.999 on B, 0.996 on NK, 0.876 on dendritic, on donors never used, against the empty row's 0.989, 0.320 and 0.666. Median harm to the trained types was no worse than -0.015, and -0.019 in the worst session.
 
 ![Result](figures/auroc.png)
 

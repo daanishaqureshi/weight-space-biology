@@ -1,6 +1,6 @@
 # Can the NK answer be turned down?
 
-In the paper: Experiment 1, Turning the NK Answer Down (the frozen edits, their scores and the script).
+In the paper: Experiment 1, Steering the NK Answer, the turning-down arm (the frozen edits, their scores and the script).
 
 Limit: A constant on the label also meets the rule, and most cells go to CD8 T.
 

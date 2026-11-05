@@ -1,6 +1,6 @@
 # Can the NK answer be turned up?
 
-In the paper: Experiment 2, Turning the NK Answer Up.
+In the paper: Experiment 1, Steering the NK Answer, the turning-up arm.
 
 Limit: A constant on the label matches it and ranks NK cells better.
 

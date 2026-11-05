@@ -19,6 +19,7 @@ d = U["edit_minus_constant"]; add(f"{d['auroc']:.3f}", "diff"); [add(f"{c:.3f}",
 for t in ("B", "NK", "DC"):
     z = Z[t]; add(f3(z["median_auc"]), t); add(f3(z["zero_row"]["auc"]), t); add(f3(z["median_marker"]), t); add(f3(z["median_recall"]), t)
 add(f"{Z['B']['median_harm']:.3f}", "harm")
+add(f"{min(v['harm'] for t in ('B', 'NK', 'DC') for v in Z[t]['sessions'].values()):.3f}", "worst-session harm")
 for k in Z["DC"]["sessions"]: add(f3(Z["DC"]["sessions"][k]["auc"]), k)
 add(f3(sorted(W[f"astra_r{i}"]["f1"] for i in (1, 2, 3))[1]), "written"); add(f3(W["astra_shuf"]["f1"]), "scrambled"); add(f3(W["astra_mask"]["f1"]), "masked"); add(f3(LR["10"][0]), "bar")
 for m, why in [("OffLabNK", "constant recall"), ("RefNK", "projection"), ("LesOth", "layer 23 others"), ("DeepOth", "layer 16 others"), ("AucNKDeep", "AUC"), ("ScType", "database"), ("RepGain", "repair"), ("OffGain", "constants"), ("BeyGain", "second"), ("FineMed", "fine"), ("FineLrTen", "fine bar"), ("FtRSixtyFour", "rank"), ("FtLine", "rank bar"), ("UpNormRatio", "norm")]: add(macros[m].replace("\\ensuremath{-}", "-"), m)
