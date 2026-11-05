@@ -1,4 +1,4 @@
-\begin{thebibliography}{20}
+\begin{thebibliography}{19}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -10,6 +10,11 @@ Rikiya Takehi, Jayden Teoh, Alex Zhang, and Omar Khattab.
 \newblock {Sparks of Weight-Space Programming: LLMs can natively read \& write neural network weights}.
 \newblock \url{https://rikiyat.github.io/blog/weight-space-programming/}, November 2026.
 \newblock Blog post.
+
+\bibitem[Lightman et~al.(2023)Lightman, Kosaraju, Burda, Edwards, Baker, Lee, Leike, Schulman, Sutskever, and Cobbe]{lightman2023verify}
+Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy Lee, Jan Leike, John Schulman, Ilya Sutskever, and Karl Cobbe.
+\newblock Let's verify step by step.
+\newblock arXiv preprint arXiv:2305.20050, 2023.
 
 \bibitem[Pedrocchi et~al.(2026)Pedrocchi, Barkmann, Joudaki, and Boeva]{pedrocchi2026scsae}
 Flavia Pedrocchi, Florian Barkmann, Amir Joudaki, and Valentina Boeva.
@@ -43,17 +48,6 @@ Adly Templeton, Tom Conerly, Jonathan Marcus, Jack Lindsey, Trenton Bricken, et~
 Daniel Levine, Syed~Asad Rizvi, Sacha L{\'e}vy, Nazreen Pallikkavaliyaveetil, David Zhang, Xingyu Chen, Sina Ghadermarzi, Ruiming Wu, Zihe Zheng, Ivan Vrkic, Anna Zhong, Daphne Raskin, Insu Han, Antonio Henrique de~Oliveira Fonseca, Josue~Ortega Caro, Amin Karbasi, Rahul~M. Dhodapkar, and David van Dijk.
 \newblock {Cell2Sentence}: Teaching large language models the language of biology.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine Learning}, volume 235 of \emph{Proceedings of Machine Learning Research}, pages 27299--27325, 2024.
-
-\bibitem[Lightman et~al.(2023)Lightman, Kosaraju, Burda, Edwards, Baker, Lee, Leike, Schulman, Sutskever, and Cobbe]{lightman2023verify}
-Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy Lee, Jan Leike, John Schulman, Ilya Sutskever, and Karl Cobbe.
-\newblock Let's verify step by step.
-\newblock arXiv preprint arXiv:2305.20050, 2023.
-
-\bibitem[Toledo(2026)]{toledo2026issue}
-Carlos Toledo.
-\newblock Independent re-run of the {MATH-500} baseline under {Qwen}'s recommended settings: the untouched model scores 44--52\%.
-\newblock Issue 4 on the lm\_understand-logs repository, \url{https://github.com/RikiyaT/lm_understand-logs/issues/4}, report at \url{https://carlostoledo.co/reports/weight-space-programming.html}, November 2026.
-\newblock Public issue, not reviewed.
 
 \bibitem[Ianevski et~al.(2022)Ianevski, Giri, and Aittokallio]{ianevski2022sctype}
 Aleksandr Ianevski, Anil~K. Giri, and Tero Aittokallio.
