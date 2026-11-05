@@ -26,6 +26,10 @@ for m, why in [("OffLabNK", "constant recall"), ("RefNK", "projection"), ("LesOt
 add("-0.001", "second try interval"); add("+0.010", "second try interval"); assert macros["BeyCI"].replace("\\ensuremath{-}", "-") == "[-0.001, +0.010]"
 for lit, why in [("7.9%", "source's reported figure"), ("48.1%", "source's reported figure"), ("0.016%", "source's reported figure"), ("0.25", "rule's limit"), ("0.03", "rule's limit"), ("0.5", "rule's limit or a strength in the rule's wording"), ("0.08", "Astra's note, in session-layer-23/notes.md"), ("3.5", "CI of the random arm"), ("1.6", "weights download size")]: add(lit, why)
 for t, v in (("3.9%", 100 * U["base"]["S"]),): assert f"{v:.1f}%" == t
+NL = L("experiments/07-new-type-in-words/results/analysis.json"); s0 = NL["base_seen_acc"]; add(f3(s0), "07 seen before")
+for t, v in NL["types"].items():
+    r = v["rule"]; ps = v["per_session"].values(); add(f3(r["median_gain"]), t); add(f3(s0 + r["median_harm"]), t + " seen after"); add(f3(-r["median_harm"]), t + " harm"); add(f"{100 * r['median_false_claims']:.1f}%", t + " false claims"); add(f3(v["constant"]["gain"]), t + " constant")
+    rec = [p["recall"] for p in ps]; add(f3(min(rec)), t); add(f3(max(rec)), t); add(f3(sorted(p["marker_recall_matched"] for p in ps)[1]), t + " marker")
 bad = 0
 for p in ["README.md"] + glob.glob("experiments/*/README.md") + ["failed-tests/README.md"]:
     txt = open(p).read()
@@ -36,7 +40,7 @@ for p in ["README.md"] + glob.glob("experiments/*/README.md") + ["failed-tests/R
         if s in OK or s.lstrip("+") in OK or (s.startswith("-") and s in OK): continue
         print("not in results:", p, s, "|", body[max(0, m.start() - 50):m.end() + 30].replace("\n", " ")); bad += 1
 # quotes
-QS = {"experiments/02-what-carries-nk/README.md": ["experiments/02-what-carries-nk/session-layer-23/notes.md"], "experiments/03-turn-down/README.md": ["experiments/02-what-carries-nk/session-layer-16/final_answer.md"], "experiments/04-turn-up/README.md": ["experiments/04-turn-up/session/final_answer.md"], "experiments/05-new-behaviour/README.md": ["experiments/05-new-behaviour/sessions/NK_r2/final_answer.md"], "experiments/06-write-from-scratch/README.md": ["experiments/06-write-from-scratch/networks/astra_r1.reply.md", "experiments/06-write-from-scratch/networks/astra_mask.reply.md"]}
+QS = {"experiments/07-new-type-in-words/README.md": ["experiments/07-new-type-in-words/sessions/NK_r1/final_answer.md"], "experiments/02-what-carries-nk/README.md": ["experiments/02-what-carries-nk/session-layer-23/notes.md"], "experiments/03-turn-down/README.md": ["experiments/02-what-carries-nk/session-layer-16/final_answer.md"], "experiments/04-turn-up/README.md": ["experiments/04-turn-up/session/final_answer.md"], "experiments/05-new-behaviour/README.md": ["experiments/05-new-behaviour/sessions/NK_r2/final_answer.md"], "experiments/06-write-from-scratch/README.md": ["experiments/06-write-from-scratch/networks/astra_r1.reply.md", "experiments/06-write-from-scratch/networks/astra_mask.reply.md"]}
 for rd, srcs in QS.items():
     src = " ".join(open(s).read() for s in srcs)
     for l in open(rd):

@@ -1,6 +1,6 @@
 # Can a behaviour the model has never shown be added?
 
-In the paper: Experiment 2, Adding a Cell Type the Model Never Saw.
+In the paper: the earlier version of Experiment 2, on a model trained from random weights with an added output row. The paper says it gave the same picture and is in this repository. The protocol was written before Experiment 2 was replaced, so the protocol's Experiment 2 is this folder.
 
 Limit: A marker list with no model ties or edges it, and NK recall is 0.135.
 

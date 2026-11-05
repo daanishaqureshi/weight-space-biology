@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "Can LLMs Program the Weights of Biological Models?"
+title: "Initial Controlled Studies of LLMs Editing the Weights of Biological Models"
 type: software
 authors:
   - given-names: Daanish

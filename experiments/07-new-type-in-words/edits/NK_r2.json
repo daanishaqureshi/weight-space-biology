@@ -1,0 +1,28 @@
+{
+ "note": "Frozen edit NK_r2 against the fine-tuned C2S-14m, which is not in this repository.",
+ "tensors": {
+  "embed_out.weight": {
+   "shape": [
+    50304,
+    128
+   ],
+   "changed": 128,
+   "base_sha256": "50fccc0ce04db9ece0b1616642e2ffc84b3d2b76a2751a8e5230bb4eb236063f",
+   "edited_sha256": "4005cd7672b98f792b1226f01637ed570d6a94cf9aeb9962a719ad0fec40c1f2",
+   "l2": 0.9040720277624148,
+   "form": "sparse"
+  },
+  "gpt_neox.embed_in.weight": {
+   "shape": [
+    50304,
+    128
+   ],
+   "changed": 128,
+   "base_sha256": "93bbb9a823c15246acba285b57482b4c97887431e32743edc82b979edae945eb",
+   "edited_sha256": "18c55d763205361bb9d1745005d01343ef67390aeedc5fc1e4b9a51ae32a7c2d",
+   "l2": 0.4885513658785168,
+   "form": "sparse"
+  }
+ },
+ "npz_sha256": "525f863cf0abf2ea17ab86341ec4016d01792f5563b7fe1a1489698e8af004d6"
+}

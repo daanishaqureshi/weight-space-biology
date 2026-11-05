@@ -1,0 +1,17 @@
+{
+ "note": "Frozen edit DC_r2 against the fine-tuned C2S-14m, which is not in this repository.",
+ "tensors": {
+  "embed_out.weight": {
+   "shape": [
+    50304,
+    128
+   ],
+   "changed": 384,
+   "base_sha256": "50fccc0ce04db9ece0b1616642e2ffc84b3d2b76a2751a8e5230bb4eb236063f",
+   "edited_sha256": "9855ed86535423b257ac88498b2f16d52a254bec40ee2428e8535076229edad3",
+   "l2": 6.304127459652963,
+   "form": "sparse"
+  }
+ },
+ "npz_sha256": "b506cff65d2b51b1fa3db2a972e03515d0503afac896f69513feb755f342b2a7"
+}

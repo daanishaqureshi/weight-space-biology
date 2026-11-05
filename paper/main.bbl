@@ -44,10 +44,11 @@ Adly Templeton, Tom Conerly, Jonathan Marcus, Jack Lindsey, Trenton Bricken, et~
 \newblock Transformer Circuits Thread, 2024.
 \newblock URL \url{https://transformer-circuits.pub/2024/scaling-monosemanticity/}.
 
-\bibitem[Levine et~al.(2024)Levine, Rizvi, L{\'e}vy, Pallikkavaliyaveetil, Zhang, Chen, Ghadermarzi, Wu, Zheng, Vrkic, Zhong, Raskin, Han, Fonseca, Caro, Karbasi, Dhodapkar, and van Dijk]{levine2024c2s}
-Daniel Levine, Syed~Asad Rizvi, Sacha L{\'e}vy, Nazreen Pallikkavaliyaveetil, David Zhang, Xingyu Chen, Sina Ghadermarzi, Ruiming Wu, Zihe Zheng, Ivan Vrkic, Anna Zhong, Daphne Raskin, Insu Han, Antonio Henrique de~Oliveira Fonseca, Josue~Ortega Caro, Amin Karbasi, Rahul~M. Dhodapkar, and David van Dijk.
-\newblock {Cell2Sentence}: Teaching large language models the language of biology.
-\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning}, volume 235 of \emph{Proceedings of Machine Learning Research}, pages 27299--27325, 2024.
+\bibitem[Rizvi et~al.(2025)Rizvi, Levine, Patel, Zhang, Wang, Perry, Vrkic, Constante, Fu, He, Zhang, Tang, Lyu, Darji, Li, Sun, Jeong, Zhao, Kwan, Braun, Hafler, Chung, Dhodapkar, Jaeger, Perozzi, Ishizuka, Azizi, and van Dijk]{rizvi2025c2sscale}
+Syed~Asad Rizvi, Daniel Levine, Aakash Patel, Shiyang Zhang, Eric Wang, Curtis~Jamison Perry, Ivan Vrkic, Nicole~Mayerli Constante, Zirui Fu, Sizhuang He, David Zhang, Cerise Tang, Zhuoyang Lyu, Rayyan Darji, Chang Li, Emily Sun, David Jeong, Lawrence Zhao, Jennifer Kwan, David Braun, Brian Hafler, Hattie Chung, Rahul~M. Dhodapkar, Paul Jaeger, Bryan Perozzi, Jeffrey Ishizuka, Shekoofeh Azizi, and David van Dijk.
+\newblock Scaling large language models for next-generation single-cell analysis.
+\newblock \emph{bioRxiv}, 2025.
+\newblock \doi{10.1101/2025.04.14.648850}.
 
 \bibitem[Ianevski et~al.(2022)Ianevski, Giri, and Aittokallio]{ianevski2022sctype}
 Aleksandr Ianevski, Anil~K. Giri, and Tero Aittokallio.
@@ -95,11 +96,10 @@ Alexander Capstick, Rahul Krishnan, and Payam Barnaghi.
 \newblock {AutoElicit}: Using large language models for expert prior elicitation in predictive modelling.
 \newblock In \emph{Proceedings of the 42nd International Conference on Machine Learning}, volume 267 of \emph{Proceedings of Machine Learning Research}, pages 6746--6777, 2025.
 
-\bibitem[Rizvi et~al.(2025)Rizvi, Levine, Patel, Zhang, Wang, Perry, Vrkic, Constante, Fu, He, Zhang, Tang, Lyu, Darji, Li, Sun, Jeong, Zhao, Kwan, Braun, Hafler, Chung, Dhodapkar, Jaeger, Perozzi, Ishizuka, Azizi, and van Dijk]{rizvi2025c2sscale}
-Syed~Asad Rizvi, Daniel Levine, Aakash Patel, Shiyang Zhang, Eric Wang, Curtis~Jamison Perry, Ivan Vrkic, Nicole~Mayerli Constante, Zirui Fu, Sizhuang He, David Zhang, Cerise Tang, Zhuoyang Lyu, Rayyan Darji, Chang Li, Emily Sun, David Jeong, Lawrence Zhao, Jennifer Kwan, David Braun, Brian Hafler, Hattie Chung, Rahul~M. Dhodapkar, Paul Jaeger, Bryan Perozzi, Jeffrey Ishizuka, Shekoofeh Azizi, and David van Dijk.
-\newblock Scaling large language models for next-generation single-cell analysis.
-\newblock \emph{bioRxiv}, 2025.
-\newblock \doi{10.1101/2025.04.14.648850}.
+\bibitem[Levine et~al.(2024)Levine, Rizvi, L{\'e}vy, Pallikkavaliyaveetil, Zhang, Chen, Ghadermarzi, Wu, Zheng, Vrkic, Zhong, Raskin, Han, Fonseca, Caro, Karbasi, Dhodapkar, and van Dijk]{levine2024c2s}
+Daniel Levine, Syed~Asad Rizvi, Sacha L{\'e}vy, Nazreen Pallikkavaliyaveetil, David Zhang, Xingyu Chen, Sina Ghadermarzi, Ruiming Wu, Zihe Zheng, Ivan Vrkic, Anna Zhong, Daphne Raskin, Insu Han, Antonio Henrique de~Oliveira Fonseca, Josue~Ortega Caro, Amin Karbasi, Rahul~M. Dhodapkar, and David van Dijk.
+\newblock {Cell2Sentence}: Teaching large language models the language of biology.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning}, volume 235 of \emph{Proceedings of Machine Learning Research}, pages 27299--27325, 2024.
 
 \bibitem[Dom{\'\i}nguez~Conde et~al.(2022)Dom{\'\i}nguez~Conde, Xu, Jarvis, Rainbow, Wells, Gomes, Howlett, Suchanek, Polanski, King, Mamanova, Huang, Szabo, Richardson, Bolt, Fasouli, Mahbubani, Prete, Tuck, Richoz, Tuong, Campos, Mousa, Needham, Pritchard, Li, Elmentaite, Park, Rahmani, Chen, Menon, Bayraktar, James, Meyer, Yosef, Clatworthy, Sims, Farber, Saeb-Parsy, Jones, and Teichmann]{dominguezconde2022crosstissue}
 C.~Dom{\'\i}nguez~Conde, C.~Xu, L.~B. Jarvis, D.~B. Rainbow, S.~B. Wells, T.~Gomes, S.~K. Howlett, O.~Suchanek, K.~Polanski, H.~W. King, L.~Mamanova, N.~Huang, P.~A. Szabo, L.~Richardson, L.~Bolt, E.~S. Fasouli, K.~T. Mahbubani, M.~Prete, L.~Tuck, N.~Richoz, Z.~K. Tuong, L.~Campos, H.~S. Mousa, E.~J. Needham, S.~Pritchard, T.~Li, R.~Elmentaite, J.~Park, E.~Rahmani, D.~Chen, D.~K. Menon, O.~A. Bayraktar, L.~K. James, K.~B. Meyer, N.~Yosef, M.~R. Clatworthy, P.~A. Sims, D.~L. Farber, K.~Saeb-Parsy, J.~L. Jones, and S.~A. Teichmann.

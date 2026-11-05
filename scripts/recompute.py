@@ -53,4 +53,18 @@ base = np.load("experiments/05-new-behaviour/model/base_model.npz")
 for t in ("B", "NK", "DC"):
     for i in (1, 2, 3):
         p = f"experiments/05-new-behaviour/edits/{t}_r{i}.npz"; meta = json.load(open(p.replace(".npz", ".json")))["tensors"]; state = {n: base[n] for n in meta}; apply_edit(state, p); print(f"ok  05 {t}_r{i} rebuilds, {sum(m['changed'] for m in meta.values()):,} values")
+# 07: the study's own analysis script, same seed and bootstrap, on the committed answers
+with tempfile.TemporaryDirectory() as d:
+    x = "experiments/07-new-type-in-words"
+    r = subprocess.run([sys.executable, f"{x}/code/analyze.py", f"{x}/scores", f"{x}/results/MANIFEST.json", f"{d}/a.json"], capture_output=True, text=True)
+    if r.returncode: print(r.stdout[-400:], r.stderr[-800:]); bad += 1
+    else:
+        got = json.load(open(f"{d}/a.json")); want = json.load(open(f"{x}/results/analysis.json"))
+        eq("07 seen-type accuracy before", got["base_seen_acc"], want["base_seen_acc"])
+        for k in ("NK", "B", "DC"):
+            g, w_ = got["types"][k], want["types"][k]
+            for f in ("median_gain", "median_harm", "median_false_claims"): eq(f"07 {k} {f}", g["rule"][f], w_["rule"][f])
+            eq(f"07 {k} constant recall", g["constant"]["gain"], w_["constant"]["gain"])
+            for s in w_["per_session"]: eq(f"07 {s} recall", g["per_session"][s]["recall"], w_["per_session"][s]["recall"]); eq(f"07 {s} marker recall, same false claims", g["per_session"][s]["marker_recall_matched"], w_["per_session"][s]["marker_recall_matched"])
+            ok = g["verdict"] == w_["verdict"]; bad += not ok; print("ok " if ok else "BAD", f"07 {k} verdict: {g['verdict']}")
 print("RECOMPUTE PASS" if not bad else f"RECOMPUTE FAIL, {bad} rows"); sys.exit(1 if bad else 0)

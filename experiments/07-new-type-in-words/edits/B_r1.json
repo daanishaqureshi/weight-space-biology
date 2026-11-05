@@ -1,0 +1,28 @@
+{
+ "note": "Frozen edit B_r1 against the fine-tuned C2S-14m, which is not in this repository.",
+ "tensors": {
+  "embed_out.weight": {
+   "shape": [
+    50304,
+    128
+   ],
+   "changed": 128,
+   "base_sha256": "50fccc0ce04db9ece0b1616642e2ffc84b3d2b76a2751a8e5230bb4eb236063f",
+   "edited_sha256": "2ec254719e3ed95f723a432c5007aab8a496b82ab8b0c511701b6a2fda67e0db",
+   "l2": 1.9337058642459128,
+   "form": "sparse"
+  },
+  "gpt_neox.embed_in.weight": {
+   "shape": [
+    50304,
+    128
+   ],
+   "changed": 128,
+   "base_sha256": "93bbb9a823c15246acba285b57482b4c97887431e32743edc82b979edae945eb",
+   "edited_sha256": "38b3090ba480d0638f4698ddfdabd6ddaecabfb58cec83f6fd8923c01076395f",
+   "l2": 0.37651068487009925,
+   "form": "sparse"
+  }
+ },
+ "npz_sha256": "d013d90488f16deaf41524d9b207a4c6f8a43c419403d7ad0093b83711b6af32"
+}
