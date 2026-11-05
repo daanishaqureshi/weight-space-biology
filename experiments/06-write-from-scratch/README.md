@@ -1,5 +1,7 @@
 # Can an LLM write a cell-type network from scratch?
 
+In the paper: Experiment 4, Writing a Cell-Type Network From Scratch.
+
 Limit: 2,000 gene inputs, up to 64 units, 8 outputs, and known markers in network form.
 
 ## Experiment

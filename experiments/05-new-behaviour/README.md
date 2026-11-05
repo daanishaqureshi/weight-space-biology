@@ -1,5 +1,7 @@
 # Can a behaviour the model has never shown be added?
 
+In the paper: Experiment 3, Adding a Cell Type the Model Never Saw.
+
 Limit: A marker list with no model ties or edges it, and NK recall is 0.135.
 
 ## Experiment

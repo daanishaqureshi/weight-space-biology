@@ -1,5 +1,7 @@
 # What in the model carries the NK answer?
 
+In the paper: Appendix A, Locating the NK Answer, which is Astra's search before the edits of Experiment 1.
+
 Limit: Astra's own readings on practice cells, no rule, one neuron tried.
 
 ## Experiment

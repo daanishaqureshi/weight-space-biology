@@ -1,5 +1,7 @@
 # Does the math edit replicate?
 
+In the paper: the replication check in the introduction, with the full record in the protocol's replication section.
+
 Limit: At the source's sampling settings only, and the gain could all come from finishing answers.
 
 ## Experiment
