@@ -1,4 +1,4 @@
-# Initial Controlled Studies of LLMs Editing the Weights of Biological Models
+# Initial Controlled Studies of an LLM Editing the Weights of a Single-Cell Foundation Model
 
 Daanish Qureshi, Aakash Patel, Syed Asad Rizvi and David van Dijk. Yale University.
 

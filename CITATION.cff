@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "Initial Controlled Studies of LLMs Editing the Weights of Biological Models"
+title: "Initial Controlled Studies of an LLM Editing the Weights of a Single-Cell Foundation Model"
 type: software
 authors:
   - given-names: Daanish
