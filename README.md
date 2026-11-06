@@ -1,4 +1,4 @@
-# Initial Controlled Studies of an LLM Editing the Weights of a Single-Cell Foundation Model
+# Initial Controlled Studies of Weight Space Programming in Biological Foundation Models
 
 Daanish Qureshi, Aakash Patel, Syed Asad Rizvi and David van Dijk. Yale University.
 

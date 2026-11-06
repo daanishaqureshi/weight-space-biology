@@ -35,7 +35,7 @@ def fig_overview():
     a.t(cx, top - .125, "GPT-6 Astra, the LLM", size=8, bold=True, c=BLUE, ha="center")
     a.arrow((cx, top - .25), (cx, top - .47), c=BLUE, lw=.8, ms=6); a.t(cx + .06, top - .36, "reads, runs, computes", size=7, c=SUB)
     sy = 1.83; st_ = top - .49; a.card(0, sy, LW, st_ - sy, fc="white", ec=RULE); a.t(.08, st_ - .11, "Sandbox", size=7.5, bold=True)
-    rows = [("the model's weights", "w"), ("Python kernel, no autograd", "k"), ("labelled practice cells", "c"), ("tool: runs the model on cells,\nreturns activations", "t")]
+    rows = [("the model's weights", "w"), ("Python kernel, no autograd", "k"), ("labeled practice cells", "c"), ("tool: runs the model on cells,\nreturns activations", "t")]
     yy = [st_ - .32, st_ - .58, st_ - .84, st_ - 1.17]
     for (txt, g), y in zip(rows, yy):
         a.t(.4, y, txt, size=7)
@@ -53,7 +53,7 @@ def fig_overview():
     qx, sx0, sx1, lx = 2.06, 3.3, 4.2, 4.36
     # Experiment 1 holds two arms (down, up), each with its own scale, so its row is taller.
     R_ = [
-        ("Steering the\nNK Answer", "C2S, down and up", [
+        ("Steering Specific Cell\nLabel Response Frequency", "C2S, down and up", [
             (E_["original"]["nk_recall"], E_["astra_deep"]["nk_recall"], down_b, down_e, "down: NK recall, NK cells"),
             (TU["base"]["S"], TU["edit"]["S"], up_b, up_e, "up: non-NK cells called NK")], "A label offset\nmatches both arms."),
         ("Adding a New\nCell-Type Label", "C2S-14m, 3 types held out", [(0.0, NLA["types"]["B"]["rule"]["median_gain"], z0, z1, "B cells answered \u201cB cell\u201d")], "A marker list, no model,\nfinds more of them."),
